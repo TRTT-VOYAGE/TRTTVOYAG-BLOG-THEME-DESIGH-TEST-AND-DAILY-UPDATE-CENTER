@@ -39,3 +39,8 @@ Every substantive task must be recorded append-only in this repository's docs/BU
 ## Final central bridge merge — 2026-11-28
 
 The Command Center fifth-module bridge PR #112 has merged to main at `6eb0cc4fc0b2445a596e7823a89a026db2d065c5`. The central machine-readable registry now includes TRTTVOYAG-BLOG as module five. This is a manual version-controlled source bridge, not automatic synchronization. Blogger theme import and page installation remain NOT TESTED.
+
+
+## Diamond Horizon theme memory application — 2026-11-28
+
+The canonical Blogger theme incorporates the Command Center Diamond Horizon design source recorded in Cocvghuj-trtt-news-bot PR #141 (merge commit `289416b757a5fc6e3b9f7c6c6ab8b06171d7970b`). The separate Command Center Mitti backup remains a rollback archive and is not the Diamond Horizon design. The package retains its full Blog1 implementation and all 20 widget IDs; both previous theme variants are archived for traceability. This is a source change only, not a live Blogger import.
