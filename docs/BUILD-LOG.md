@@ -142,3 +142,10 @@
 - This allows the initial reviewed feature-branch snapshot to be mirrored without waiting for PR #3 merge. The workflow still writes only to the dedicated GitLab mirror branch and never writes GitLab main.
 - Manifest now records the actual source branch from `GITHUB_REF_NAME`.
 - Secret `GITLAB_TOKEN` remains unverified until the workflow run reports whether the sync step executed successfully.
+
+
+## GitHub Actions mirror credential check — 2026-11-28
+- The mirror workflow ran on the reviewed feature branch in runs `46131067990` and `46131071172`; both jobs completed SUCCESS.
+- Job logs show `GITLAB_TOKEN` was empty in the runner environment; the credential-check step marked it unavailable and the GitLab push step was SKIPPED. No token value was exposed.
+- Therefore the manual GitLab snapshot/MR is PASS as a committed reviewable copy, but automatic GitHub→GitLab sync is NOT VERIFIED / BLOCKED until the Owner configures the repository Actions secret `GITLAB_TOKEN` with GitLab `write_repository` scope.
+- The workflow is configured for pushes to GitHub main and the current reviewed feature branch; it writes only to the dedicated GitLab mirror branch.
