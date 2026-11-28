@@ -102,3 +102,23 @@ This Blogger module is connected to the TRTT Voyage project through manual, vers
 - [Bridge specification](docs/DIAMOND-KING-BRIDGE-001.md)
 
 This is not automatic data synchronization or ChatGPT Memory synchronization.
+
+
+## GitHub ↔ GitLab Blogger source bridge
+
+GitHub is the authoritative source. The current reviewed Blogger package snapshot is mirrored into the existing private GitLab project at `integrations/trttvoyag-blog/`.
+
+- GitHub source: [TRTTVOYAG-BLOG](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG)
+- GitHub theme package PR: [#3](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG/pull/3)
+- GitLab destination: [TRTT voyage](https://gitlab.com/trttnews24bd-group/Cocvghuj-trtt-news-bot)
+- GitLab snapshot MR: [!31](https://gitlab.com/trttnews24bd-group/Cocvghuj-trtt-news-bot/-/merge_requests/31)
+- GitLab branch: `feature/trtt-blog-github-gitlab-bridge-20261128`
+- Mirror folder: `integrations/trttvoyag-blog/`
+
+The initial source snapshot is copied from GitHub commit `5a9d682026381dcbd23822150f27e0a5beaa4059`. The current theme is unchanged in the mirror. GitHub remains the source of truth; GitLab is a one-way backup/review mirror, never a competing edit source. The automated GitHub Actions sync is configured to update only the dedicated GitLab mirror branch after changes reach GitHub `main`. It requires the GitHub Actions secret `GITLAB_TOKEN`; availability and write scope are NOT VERIFIED. No GitLab token value is stored in this repository.
+
+The mirror workflow does not run Blogger draft/publish scripts, does not update GitLab `main` directly and does not publish Blogger content. Owner reviews and merges the GitLab MR. See [bridge operations](docs/DIAMOND-KING-BRIDGE-001.md).
+
+## 100-part improvement roadmap
+
+The current Diamond Horizon package is frozen for the Owner's first live installation. The 100-unit roadmap is planning only; no redesign, rewrite of the 2–3 new news articles, or Blogger live mutation is included. [Open the roadmap](docs/100-PART-TRTT-BLOG-QUALITY-ROADMAP-001.md).
