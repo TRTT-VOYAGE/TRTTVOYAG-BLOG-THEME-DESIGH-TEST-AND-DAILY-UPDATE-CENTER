@@ -40,3 +40,9 @@
 - The package validator and 13 unit tests passed on the prior verified run 46105082563; final run 46105164431 also completed success.
 - Command Center fifth-module bridge PR #112 was created at https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/112 and is OPEN, mergeable=true. Central registry read-back confirms five modules.
 - Neither PR was merged. Blogger theme import, static page installation, live publication, Blogger API access, browser/device QA, partner redirect/attribution, Telegram and production deployment remain NOT TESTED/NOT VERIFIED.
+
+
+## Menu destination reconciliation — 2026-11-28
+- Rechecked the active Blogger menu source in Cocvghuj-trtt-news-bot main (blog-control.json).
+- Corrected the theme's News destination to /search/label/TRTT%20News24BD and Travel destination to /search?q=travel. AI and Tools destinations remain as in the approved menu source.
+- This replaces the earlier candidate-only News/Travel label assumptions. Blogger live route resolution still requires post-import verification.
