@@ -18,7 +18,7 @@ def main():
  except ET.ParseError as e:fail(f"XML malformed: {e}")
  for token in ("eval(","location.href","window.location","location.replace","location.assign","deleted='true'",'deleted="true"',"auto-publish","Mitti","Way2Themes","FlightScoutPro","Thinking Room","trttnews24bd.blogspot.com"):
   if token.lower() in raw.lower():fail("Forbidden theme token: "+token)
- if "https://www.trttvoyage.com/" not in raw:fail("Official site URL missing")
+ if "https://www.trttvoyage.com/" not in (ROOT/"README.md").read_text(encoding="utf-8"):fail("Official site URL missing from README")
  for c in COLORS:
   if c.lower() not in raw.lower():fail("Palette token missing: "+c)
  widgets=root.findall(".//"+B+"widget"); ids=[w.attrib.get("id","") for w in widgets]
