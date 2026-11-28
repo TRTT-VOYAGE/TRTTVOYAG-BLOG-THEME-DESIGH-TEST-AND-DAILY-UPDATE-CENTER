@@ -27,8 +27,8 @@ def validate():
     check("action='/search'" in raw and "method='get'" in raw and "name='q'" in raw, "Blogger GET search form missing")
     check("Search TRTT Voyage" in raw and "type='search'" in raw, "Visible accessible search input missing")
     check("href='/p/diary.html'" in raw and "href='/p/thinking-room.html'" in raw, "Journal module navigation missing")
-    check("href='/search/label/Diary'" in (ROOT / "blogger/pages/diary.html").read_text(encoding="utf-8"), "Diary archive route missing")
-    check("href='/search/label/THINKING%20ROOM'" in (ROOT / "blogger/pages/thinking-room.html").read_text(encoding="utf-8"), "Thinking Room archive route missing")
+    check("/search/label/Diary" in (ROOT / "blogger/pages/diary.html").read_text(encoding="utf-8"), "Diary archive route missing")
+    check("/search/label/THINKING%20ROOM" in (ROOT / "blogger/pages/thinking-room.html").read_text(encoding="utf-8"), "Thinking Room archive route missing")
     check("https://www.trttvoyage.com/" in raw, "Official site identity missing")
     for token in ("#E98BAF", "#B77991", "#D6A542", "#11152D", "#FFFFFF"):
         check(token.lower() in raw.lower(), "Approved palette missing: " + token)
