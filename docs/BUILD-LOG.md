@@ -78,3 +78,14 @@
 - **Verification:** GitHub source write/read-back and CI to be recorded after commit. Blogger proprietary compiler/import, Layout editor, static-page installation, live menu resolution, browser/device/screen-reader QA, affiliate redirect/attribution and production deployment NOT TESTED.
 - **Boundaries:** no live Blogger theme import, page installation, post publication, Telegram delivery, DNS/security/account change, GitLab sync or secret access.
 - **Marker:** `trtt-blog-command-center-theme-restore-20261128`
+
+
+## Verification addendum — Command Center Diamond Horizon theme — 2026-11-28
+- Blogger PR #3: https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG/pull/3; head `709cb49ba5520ac572ff80dc228b393804d52673`; OPEN, clean/mergeable, not merged.
+- GitHub Actions run 46128610584 completed SUCCESS. Job `validate`, including XML/package validation and the full unittest suite, passed.
+- Read-back PASS for all 10 changed/added Blogger package files, including canonical theme, both theme archives, README, validator, tests, release checklist, build log, bridge guide and design review.
+- Static contract checks PASS: six-item menu, four homepage discovery cards, approved menu destinations, Dark/Light control, homepage-only Diary/My dairy/THINKING ROOM filter, legacy News label-chip suppression, five internal footer page paths, four verified public footer links, 20 unique widget IDs and retained Blog1 core includables.
+- Command Center memory/HTML marker read-back PASS. Command Center PR #114 OPEN, clean/mergeable, not merged.
+- NOT TESTED: Blogger proprietary compiler/import, Layout editor, static-page installation, live routing, browser/mobile/screen-reader behavior, actual affiliate redirects/attribution, Blogger API access, live publication, Telegram delivery and production deployment.
+- No live Blogger import, post/page mutation, publication, Telegram, DNS/security/account change, GitLab sync or secret access.
+- Marker: `trtt-blog-command-center-theme-restore-20261128-verification`
