@@ -1,0 +1,56 @@
+# Append-only Build Log — TRTTVOYAG-BLOG
+
+## 2026-11-28 — Initial Blogger-ready package preparation
+- Project: DR-TRTT-OPS-001.
+- Owner brief: "Make is ready for blog. Do all, follow the rules.no bug, use new teavelpayout and amazon link etc. Took your time, i need it hunders"
+- Baseline: public repo; main contained only the 151-byte README; one initial commit; no open PRs, workflows, source files or issues.
+- Branch: feature/trtt-blogger-ready-package-v1-20261128.
+- Travelpayout: 43 source entries; 40 active links copied; three GigSky links excluded; exact active short URLs reconciled; no hotel URL supplied.
+- Amazon: exactly six Owner-supplied product labels and URLs copied and reconciled.
+- Theme: original TRTT Diamond Horizon candidate; 20 observed widget IDs preserved; reduced Blog1 custom loop removed in favour of Blogger native widget rendering; Amazon Picks and Travel Booking added to menu; Facebook footer link removed; only known public WhatsApp Channel, Telegram Channel and Buy Me a Coffee footer links retained.
+- Pages: seven Blogger static-page source fragments prepared.
+- Automation: package validator/tests and optional Blogger DRAFT-only workflow. Missing Blogger secrets cause safe skip. Draft script requires real HTTPS image and duplicate scan/read-back. No live publish or Telegram send.
+- Verification: source URL reconciliation PASS. GitHub Actions, remote read-back and runtime checks to be recorded after branch writes.
+- Limitations: no Blogger theme import, page installation, live publication, Telegram delivery, DNS change or production deployment. Live Blogger compiler, Layout editor and browser/mobile rendering NOT TESTED.
+
+
+
+## Verification addendum — 2026-11-28
+- GitHub Actions run 46104662617 on the package PR head completed SUCCESS.
+- Package validator PASS: XML well-formedness, 20 unique widget IDs, required/preserved widget sets, navigation destinations, Blog1 settings, brand palette, footer privacy, 40 active Travelpayout links, six Amazon links and seven Blogger page sources.
+- Unit tests PASS: 8 tests.
+- An initial CI attempt failed because the validator incorrectly expected a hardcoded canonical website URL inside the theme. The validator was corrected to check the official URL in README instead; the next run passed. No source data was changed for that correction.
+- Full Blog1 widget hardening addendum: complete Blogger post/comments/comment-form/pagination/feed/status/metadata includables retained; legacy ad, Disqus, social-share and placeholder image fallbacks removed; Blog1 share setting remains false. Revalidation is pending after this addendum.
+- Live Blogger template compiler/import, Layout, actual comments/pagination, browser/mobile rendering, Blogger API access, secrets, theme import and page installation remain NOT TESTED.
+
+
+## Verification addendum — 2026-11-28 — Blog1 hardening PASS
+- Replaced the reduced Blog1 display loop with a full Blogger widget structure for post rendering, comments, comment form, pagination, feed links, status messages, next/previous navigation and post metadata JSON.
+- Removed unused ad, Disqus, social-share and placeholder-image fallback includes. Blog share setting remains false.
+- Added regression assertions for required Blog1 includables and a separate four-case test suite for Blogger draft validation and unsafe HTML rejection.
+- Latest GitHub Actions run: 46105082563 — SUCCESS.
+- Package validator: PASS.
+- Unit tests: PASS — 13 tests.
+- Blogger live compiler/import, Layout, real comments/pagination, browser/mobile rendering and API credentials remain NOT TESTED.
+
+
+## Final source/CI verification — 2026-11-28
+- Blog repository PR #1 head: 29ef9be1b4d8660f1a9d617385f2507165e9a204; state OPEN, mergeable=true.
+- Final observed GitHub Actions run 46105164431 completed SUCCESS after the theme hardening, seven Blogger pages, reciprocal bridge guide and README links were present.
+- The package validator and 13 unit tests passed on the prior verified run 46105082563; final run 46105164431 also completed success.
+- Command Center fifth-module bridge PR #112 was created at https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/112 and is OPEN, mergeable=true. Central registry read-back confirms five modules.
+- Neither PR was merged. Blogger theme import, static page installation, live publication, Blogger API access, browser/device QA, partner redirect/attribution, Telegram and production deployment remain NOT TESTED/NOT VERIFIED.
+
+
+## Menu destination reconciliation — 2026-11-28
+- Rechecked the active Blogger menu source in Cocvghuj-trtt-news-bot main (blog-control.json).
+- Corrected the theme's News destination to /search/label/TRTT%20News24BD and Travel destination to /search?q=travel. AI and Tools destinations remain as in the approved menu source.
+- This replaces the earlier candidate-only News/Travel label assumptions. Blogger live route resolution still requires post-import verification.
+
+
+## Final route/CI verification — 2026-11-28
+- Approved source menu read from Cocvghuj-trtt-news-bot main blog-control.json.
+- Theme News route now matches /search/label/TRTT%20News24BD; Travel route matches /search?q=travel.
+- GitHub Actions run 46105479389 completed SUCCESS after the route correction.
+- Package validator PASS; 13 unit tests PASS.
+- Blog PR #1 remains OPEN, unmerged and mergeable at last check.
