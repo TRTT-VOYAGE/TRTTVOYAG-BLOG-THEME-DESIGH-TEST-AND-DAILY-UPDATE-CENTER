@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Offline validation for the TRTT Voyage Blogger-ready source package."""
+import json,sys,xml.etree.ElementTree as ET
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]; B="{http://www.google.com/2005/gml/b}"
+REQ={"Header1","LinkList74","Blog1","PopularPosts1","PopularPosts2","Label1","PageList1","ContactForm1","Profile1","ReportAbuse1"}
+OLD={"LinkList70","LinkList71","LinkList75","HTML1","PopularPosts3","HTML6","Label3","Image150","LinkList78","LinkList76"}
+COLORS={"#E98BAF","#B77991","#D6A542","#11152D","#FFFFFF","#67E8F9","#FFD700"}
+def fail(s): print("FAIL:",s,file=sys.stderr); raise SystemExit(1)
+def load(p):
+ try:return json.loads((ROOT/p).read_text(encoding="utf-8"))
+ except Exception as e:fail(f"Invalid JSON {p}: {e}")
+def main():
+ p=ROOT/"blogger/theme/TRTT-Voyage-Diamond-Horizon.xml"
+ if not p.is_file():fail("Theme XML missing")
+ raw=p.read_text(encoding="utf-8")
+ try:root=ET.fromstring(raw)
+ except ET.ParseError as e:fail(f"XML malformed: {e}")
+ for token in ("eval(","location.href","window.location","location.replace","location.assign","deleted='true'",'deleted="true"',"auto-publish","Mitti","Way2Themes","FlightScoutPro","Thinking Room","trttnews24bd.blogspot.com"):
+  if token.lower() in raw.lower():fail("Forbidden theme token: "+token)
+ if "https://www.trttvoyage.com/" not in raw:fail("Official site URL missing")
+ for c in COLORS:
+  if c.lower() not in raw.lower():fail("Palette token missing: "+c)
+ widgets=root.findall(".//"+B+"widget"); ids=[w.attrib.get("id","") for w in widgets]
+ if len(ids)!=len(set(ids)):fail("Duplicate widget IDs")
+ if REQ-set(ids):fail("Required widgets missing: "+", ".join(sorted(REQ-set(ids))))
+ if OLD-set(ids):fail("Preserved widgets missing: "+", ".join(sorted(OLD-set(ids))))
+ menu=root.find(".//"+B+"widget[@id='LinkList74']/"+B+"widget-settings")
+ if menu is None:fail("Main menu missing")
+ m={x.attrib.get("name"):(x.text or "").strip() for x in menu.findall(B+"widget-setting")}
+ expected={"text-0":"Home","link-0":"/","text-1":"News","link-1":"/search/label/News","text-2":"Travel","link-2":"/search/label/Travel","text-3":"AI","link-3":"/search/label/AI","text-4":"Tools","link-4":"https://cocvghuj-trtt-news-bot.vercel.app/super-app","text-5":"Amazon Picks","link-5":"/p/amazon-picks.html","text-6":"Travel Booking","link-6":"/p/travel-booking.html","text-7":"About","link-7":"/p/about-us.html"}
+ for k,v in expected.items():
+  if m.get(k)!=v:fail("Menu mismatch "+k)
+ blog=root.find(".//"+B+"widget[@id='Blog1']/"+B+"widget-settings")
+ if blog is None:fail("Blog1 settings missing")
+ bs={x.attrib.get("name"):(x.text or "").strip() for x in blog.findall(B+"widget-setting")}
+ for k in ("showAuthor","showTimestamp","showLabels","showCommentLink"):
+  if bs.get(k)!="true":fail("Blog1 "+k+" must be true")
+ if bs.get("showShareButtons")!="false":fail("Blog share buttons must be false")
+ for u in ("https://whatsapp.com/channel/0029Vb8co9VDeONEz0B5e51M","https://t.me/trttnews24bd","https://buymeacoffee.com/engrtaher20"):
+  if u not in raw:fail("Approved public footer link missing")
+ for bad in ("facebook.com","linkedin.com/in/","+39","engrtaher2017@gmail.com"):
+  if bad in raw.lower():fail("Unapproved personal/social URL or contact pattern: "+bad)
+ if "Pinterest" in raw and "pinterest.com/" not in raw:fail("Pinterest URL is not verified")
+ travel=load(Path("data/travelpayout-partners.json")); partners=travel.get("partners",[])
+ if len(partners)!=40 or travel.get("sourceInventory",{}).get("excludedEntries")!=3:fail("Expected 40 active Travelpayout entries and 3 exclusions")
+ if any("gigsky" in (x.get("name","")+x.get("shortUrl","")).lower() for x in partners):fail("GigSky must be excluded")
+ if any(not x.get("shortUrl","").startswith("https://") or x.get("marker")!="787950" for x in partners):fail("Invalid Travelpayout link or marker")
+ amazon=load(Path("data/amazon-picks.json")); products=amazon.get("products",[])
+ if len(products)!=6 or any(not x.get("url","").startswith("https://amzn.to/") for x in products):fail("Amazon catalog must contain exactly six valid short links")
+ titles={"travel-booking.html":"Travel Booking & Services","amazon-picks.html":"Amazon Picks","about-us.html":"From Vision to Global Brand!","privacy-policy.html":"Privacy Notice","disclaimer.html":"Disclaimer","affiliate-disclosure.html":"Affiliate Disclosure","contact-us.html":"Connect with TRTT Voyage"}
+ for name,title in titles.items():
+  f=ROOT/"blogger/pages"/name
+  if not f.is_file():fail("Missing page "+name)
+  html=f.read_text(encoding="utf-8")
+  if "787950" not in html or title not in html:fail("Page title/marker missing "+name)
+  if "<script" in html.lower() or "onclick=" in html.lower():fail("Script/event handler in page "+name)
+ t=(ROOT/"blogger/pages/travel-booking.html").read_text(); a=(ROOT/"blogger/pages/amazon-picks.html").read_text()
+ if any(x["shortUrl"] not in t for x in partners):fail("Travel page missing an active partner link")
+ if any(x["url"] not in a for x in products):fail("Amazon page missing an approved link")
+ print("PASS: XML, 20 widget IDs, menu, Blog1 settings, palette, footer privacy, 40 active Travelpayout links, 6 Amazon links and 7 static pages.")
+if __name__=="__main__":main()
