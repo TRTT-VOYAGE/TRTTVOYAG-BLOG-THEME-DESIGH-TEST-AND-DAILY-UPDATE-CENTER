@@ -12,3 +12,13 @@
 - Automation: package validator/tests and optional Blogger DRAFT-only workflow. Missing Blogger secrets cause safe skip. Draft script requires real HTTPS image and duplicate scan/read-back. No live publish or Telegram send.
 - Verification: source URL reconciliation PASS. GitHub Actions, remote read-back and runtime checks to be recorded after branch writes.
 - Limitations: no Blogger theme import, page installation, live publication, Telegram delivery, DNS change or production deployment. Live Blogger compiler, Layout editor and browser/mobile rendering NOT TESTED.
+
+
+
+## Verification addendum — 2026-11-28
+- GitHub Actions run 46104662617 on the package PR head completed SUCCESS.
+- Package validator PASS: XML well-formedness, 20 unique widget IDs, required/preserved widget sets, navigation destinations, Blog1 settings, brand palette, footer privacy, 40 active Travelpayout links, six Amazon links and seven Blogger page sources.
+- Unit tests PASS: 8 tests.
+- An initial CI attempt failed because the validator incorrectly expected a hardcoded canonical website URL inside the theme. The validator was corrected to check the official URL in README instead; the next run passed. No source data was changed for that correction.
+- Full Blog1 widget hardening addendum: complete Blogger post/comments/comment-form/pagination/feed/status/metadata includables retained; legacy ad, Disqus, social-share and placeholder image fallbacks removed; Blog1 share setting remains false. Revalidation is pending after this addendum.
+- Live Blogger template compiler/import, Layout, actual comments/pagination, browser/mobile rendering, Blogger API access, secrets, theme import and page installation remain NOT TESTED.
