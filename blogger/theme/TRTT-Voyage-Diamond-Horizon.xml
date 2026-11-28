@@ -347,22 +347,8 @@ img{max-width:100%;height:auto}
               <!-- Post Commments Title -->
               <h3 class='title'><data:post.numberOfComments/> <data:messages.comments/></h3>
             </b:includable>
-            <b:includable id='defaultAdUnit'>
-  <ins class='adsbygoogle' data-ad-format='auto' expr:data-ad-client='data:adClientId ?: data:blog.adsenseClientId' expr:data-ad-host='data:blog.adsenseHostId' expr:data-analytics-uacct='data:blog.analyticsAccountNumber' expr:style='data:style ?: &quot;display: block;&quot;'/>
-  <script>
-   (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-</b:includable>
-            <b:includable id='emailPostIcon'>
-  <span class='byline post-icons'>
-    <!-- email post links -->
-    <span class='item-action'>
-      <a expr:href='data:post.emailPostUrl' expr:title='data:messages.emailPost'>
-        <b:include data='{ iconClass: &quot;touch-icon sharing-icon&quot; }' name='emailIcon'/>
-      </a>
-    </span>
-  </span>
-</b:includable>
+            
+            
             
             <b:includable id='feedLinks'>
   <b:if cond='data:feedLinks'>
@@ -372,12 +358,7 @@ img{max-width:100%;height:auto}
             <b:includable id='feedLinksBody' var='links'>
               <b:comment>Disabled</b:comment> 
             </b:includable>
-            <b:includable id='footerBylines' var='post'>
-              <!-- Post Footer Extras -->
-              <b:include data='post' name='postLabels'/>
-              <b:include data='post' name='postReactions'/>
-              <b:include data='post' name='postShareButtons'/>
-            </b:includable>
+            <b:includable id='footerBylines' var='post'><b:include data='post' name='postLabels'/></b:includable>
             
             <b:includable id='headerByline' var='post'>
               <!-- Post Header Meta -->
@@ -421,29 +402,7 @@ img{max-width:100%;height:auto}
                  </div>
               </div>
             </b:includable>
-            <b:includable id='inlineAd' var='post'>
-             <b:if cond='!data:view.isPreview'>
-        <b:if cond='data:i != 0'>
-          <b:if cond='data:post.includeAd and data:post.adNumber'>
-            <b:if cond='data:this.adCode or data:this.adClientId or data:blog.adsenseClientId'>
-              <div expr:class='&quot;index-post post-ad-type post-ad-&quot; + data:i'>
-                <div class='inline-ad-wrap'>
-                  <div class='inline-ad'>
-                    <b:if cond='data:this.adCode != &quot;&quot;'>
-                      <data:this.adCode/>
-                      <b:else/>
-                      <b:if cond='data:this.adClientId or data:blog.adsenseClientId'>
-                        <b:include name='defaultAdUnit'/>
-                      </b:if>
-                    </b:if>
-                  </div>
-                </div>
-              </div>
-            </b:if>
-          </b:if>
-        </b:if>
-      </b:if>
-            </b:includable>
+            
             <b:includable id='itemPost' var='post'>
               <!-- Item Post Content -->
               <div class='post-item-inner'>
