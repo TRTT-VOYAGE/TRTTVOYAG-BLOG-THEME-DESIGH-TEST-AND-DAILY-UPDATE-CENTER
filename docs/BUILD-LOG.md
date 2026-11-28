@@ -135,3 +135,10 @@
 - The GitHub source commit mirrored by that update is `8d077bb8b45e066798b8840ce999b954bd9f1374`.
 - GitLab MR !31 remains OPEN. Its latest pipeline `3126320700` again failed before runner start with `ci_quota_exceeded`; GitLab CI remains NOT PASS.
 - No live Blogger action or source-theme change was performed.
+
+
+## Mirror trigger scope addendum — 2026-11-28
+- Expanded the one-way mirror workflow to run on pushes to GitHub `main` and the current reviewed feature branch `feature/trtt-blog-command-center-theme-20261128`.
+- This allows the initial reviewed feature-branch snapshot to be mirrored without waiting for PR #3 merge. The workflow still writes only to the dedicated GitLab mirror branch and never writes GitLab main.
+- Manifest now records the actual source branch from `GITHUB_REF_NAME`.
+- Secret `GITLAB_TOKEN` remains unverified until the workflow run reports whether the sync step executed successfully.
