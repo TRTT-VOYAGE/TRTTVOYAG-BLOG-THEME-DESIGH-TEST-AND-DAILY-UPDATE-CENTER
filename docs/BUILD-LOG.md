@@ -46,3 +46,11 @@
 - Rechecked the active Blogger menu source in Cocvghuj-trtt-news-bot main (blog-control.json).
 - Corrected the theme's News destination to /search/label/TRTT%20News24BD and Travel destination to /search?q=travel. AI and Tools destinations remain as in the approved menu source.
 - This replaces the earlier candidate-only News/Travel label assumptions. Blogger live route resolution still requires post-import verification.
+
+
+## Final route/CI verification — 2026-11-28
+- Approved source menu read from Cocvghuj-trtt-news-bot main blog-control.json.
+- Theme News route now matches /search/label/TRTT%20News24BD; Travel route matches /search?q=travel.
+- GitHub Actions run 46105479389 completed SUCCESS after the route correction.
+- Package validator PASS; 13 unit tests PASS.
+- Blog PR #1 remains OPEN, unmerged and mergeable at last check.
