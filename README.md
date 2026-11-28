@@ -115,7 +115,7 @@ GitHub is the authoritative source. The current reviewed Blogger package snapsho
 - GitLab branch: `feature/trtt-blog-github-gitlab-bridge-20261128`
 - Mirror folder: `integrations/trttvoyag-blog/`
 
-The initial source snapshot is copied from GitHub commit `5a9d682026381dcbd23822150f27e0a5beaa4059`. The current theme is unchanged in the mirror. GitHub remains the source of truth; GitLab is a one-way backup/review mirror, never a competing edit source. The automated GitHub Actions sync is configured to update only the dedicated GitLab mirror branch after changes reach GitHub `main`. It requires the GitHub Actions secret `GITLAB_TOKEN`; availability and write scope are NOT VERIFIED. No GitLab token value is stored in this repository.
+The initial source snapshot is copied from GitHub commit `5a9d682026381dcbd23822150f27e0a5beaa4059`. The current theme is unchanged in the mirror. GitHub remains the source of truth; GitLab is a one-way backup/review mirror, never a competing edit source. The automated GitHub Actions sync is configured to update only the dedicated GitLab mirror branch after pushes to GitHub `main` or the active reviewed feature branch. It requires the GitHub Actions secret `GITLAB_TOKEN`; the latest workflow run showed the variable was empty and skipped the sync step. Configure the repository secret with GitLab `write_repository` scope before relying on automatic sync. No GitLab token value is stored in this repository.
 
 The mirror workflow does not run Blogger draft/publish scripts, does not update GitLab `main` directly and does not publish Blogger content. Owner reviews and merges the GitLab MR. See [bridge operations](docs/DIAMOND-KING-BRIDGE-001.md).
 
