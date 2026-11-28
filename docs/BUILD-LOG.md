@@ -65,3 +65,87 @@
 - GitHub Actions PR validation passed on the final reviewed package head (run 46105560097).
 - Blogger theme import, static page installation, live rendering, comments, page routing, API secret availability and production deployment remain NOT TESTED. GitHub source merge is not a live Blogger deployment.
 - No live Blogger post, Telegram message, DNS/security change or production deployment was performed.
+
+
+## 2026-11-28 — Command Center Diamond Horizon theme memory applied
+- **Trigger:** Owner asked to start with the Blogger theme remembered inside the Diamond King Command Center.
+- **Source of truth:** Command Center memory identifies the original Diamond Horizon source in Cocvghuj-trtt-news-bot PR #141 (commit `289416b757a5fc6e3b9f7c6c6ab8b06171d7970b`). The separate Command Center theme backup is the Mitti Free Version rollback archive, not the active Diamond Horizon design.
+- **Design port:** six-item Home/News/Travel/AI/Tools/About menu using the approved menu source; homepage News/Travel/AI/Tools cards; separate Travel Booking and Amazon Picks hero actions; persistent accessible Dark/Light mode; responsive horizontal navigation; footer links to existing policy/contact pages and verified public brand channels.
+- **Privacy:** homepage-only exclusion for Diary, My dairy and THINKING ROOM labels; legacy TRTT News24BD chips suppressed without changing post labels; PageList1/Profile1 hidden without deletion; ReportAbuse1 retained.
+- **Preservation:** previous 49,832-byte package theme archived at `blogger/theme/archive/TRTT-Voyage-Diamond-Horizon-before-command-center-20261128.xml`; original Diamond Horizon source archived at `blogger/theme/reference/TRTT-Voyage-Generation-2-ULTIMATE-source.xml`; all 20 widget IDs and the hardened full Blog1 implementation retained.
+- **Files:** canonical theme, source archives, validator, regression tests, README, release checklist, build log, bridge guide and design review.
+- **Branch:** `feature/trtt-blog-command-center-theme-20261128`; Command Center memory branch `feature/trtt-blog-command-center-theme-memory-20261128`.
+- **Verification:** GitHub source write/read-back and CI to be recorded after commit. Blogger proprietary compiler/import, Layout editor, static-page installation, live menu resolution, browser/device/screen-reader QA, affiliate redirect/attribution and production deployment NOT TESTED.
+- **Boundaries:** no live Blogger theme import, page installation, post publication, Telegram delivery, DNS/security/account change, GitLab sync or secret access.
+- **Marker:** `trtt-blog-command-center-theme-restore-20261128`
+
+
+## Verification addendum — Command Center Diamond Horizon theme — 2026-11-28
+- Blogger PR #3: https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG/pull/3; head `709cb49ba5520ac572ff80dc228b393804d52673`; OPEN, clean/mergeable, not merged.
+- GitHub Actions run 46128610584 completed SUCCESS. Job `validate`, including XML/package validation and the full unittest suite, passed.
+- Read-back PASS for all 10 changed/added Blogger package files, including canonical theme, both theme archives, README, validator, tests, release checklist, build log, bridge guide and design review.
+- Static contract checks PASS: six-item menu, four homepage discovery cards, approved menu destinations, Dark/Light control, homepage-only Diary/My dairy/THINKING ROOM filter, legacy News label-chip suppression, five internal footer page paths, four verified public footer links, 20 unique widget IDs and retained Blog1 core includables.
+- Command Center memory/HTML marker read-back PASS. Command Center PR #114 OPEN, clean/mergeable, not merged.
+- NOT TESTED: Blogger proprietary compiler/import, Layout editor, static-page installation, live routing, browser/mobile/screen-reader behavior, actual affiliate redirects/attribution, Blogger API access, live publication, Telegram delivery and production deployment.
+- No live Blogger import, post/page mutation, publication, Telegram, DNS/security/account change, GitLab sync or secret access.
+- Marker: `trtt-blog-command-center-theme-restore-20261128-verification`
+
+
+## 2026-11-28 — GitHub/GitLab Blogger bridge and 100-part roadmap
+- **Trigger:** Owner requested the Blogger repository be bridged between GitHub and GitLab, kept visually unchanged for the first live release, and divided into 100 small future improvement units.
+- **GitHub source:** `TRTT-VOYAGE/TRTTVOYAG-BLOG`, branch `feature/trtt-blog-command-center-theme-20261128`, source commit `5a9d682026381dcbd23822150f27e0a5beaa4059`, PR #3.
+- **GitLab destination:** existing private project `trttnews24bd-group/Cocvghuj-trtt-news-bot`, project ID `88270725`; isolated folder `integrations/trttvoyag-blog/`.
+- **GitLab mirror:** branch `feature/trtt-blog-github-gitlab-bridge-20261128`; initial mirror commit `89f8bb1747b88e78ce6d22e20357d79c376df264`; MR !31 open for Owner review. GitLab root/default branch not changed.
+- **Snapshot:** current Diamond Horizon theme, both theme archives, seven page HTML sources, Travelpayout/Amazon catalogs, docs, validator and tests copied under the isolated folder. No Blogger live import and no article edits.
+- **Automation:** GitHub Actions one-way sync workflow is being added for GitHub main → dedicated GitLab branch only. It requires `GITLAB_TOKEN`; secret presence/scope NOT VERIFIED. No token value is stored or printed. Workflow will not run Blogger draft/publish or Telegram jobs.
+- **Roadmap:** added a 100-unit post-live quality roadmap; planning only. Current theme and Owner's 2–3 new news items are frozen until Owner provides the next theme.
+- **Gemini:** Owner requests optional second-opinion review. No Gemini connector/API credential verified; planned only via free access and public, non-sensitive artifacts.
+- **Verification at entry:** GitLab branch/MR creation PASS; GitHub source PR #3 remains separate. GitLab file-by-file read-back, MR pipeline and GitHub workflow execution pending.
+- **NOT TESTED:** live Blogger import/pages, live routes, theme compiler, browser/device QA, affiliate redirect/attribution, GitHub Actions secret availability, automated sync, Gemini access, production deployment, live post or Telegram.
+- **Safety:** no merge, live Blogger mutation, publish, Telegram, DNS/security, secret access or GitLab default-branch change.
+
+
+## Verification addendum — GitHub/GitLab Blogger bridge and 100-part roadmap — 2026-11-28
+- GitHub PR #3 remains OPEN/mergeable; latest source head before this addendum: `3b93f1cfd9c054303f88524282371db8d8a4adc8`.
+- GitHub Actions run `46130472481` completed SUCCESS on that head. Package validator and unit-test steps PASS.
+- GitLab mirror branch `feature/trtt-blog-github-gitlab-bridge-20261128`; MR !31 OPEN. Latest mirrored snapshot commit at verification: `99b8d5ec58eb50fe2e39e746b5bc1d3b1f3a4e4a`.
+- Exact GitHub/GitLab content comparison PASS for the canonical theme XML (56,965 characters), Travelpayout catalog, Amazon catalog and 100-part roadmap. GitLab tree confirms the package is isolated under `integrations/trttvoyag-blog/`.
+- GitLab MR pipeline `3126314864` failed before runner start with `ci_quota_exceeded`; this is an infrastructure quota blocker, not evidence of a test failure. GitLab CI status NOT PASS.
+- GitHub→GitLab sync workflow is configured on GitHub main pushes; `GITLAB_TOKEN` secret presence and write scope NOT VERIFIED. The manual initial snapshot is present.
+- Roadmap contains 100 numbered work units across 10 phases; planning only. Current theme remains unchanged and Owner's 2–3 new news articles are protected.
+- Gemini optional review lane documented; connector/API availability NOT TESTED.
+- Blogger live import, static page installation, actual Blogger rendering/routes, browser/mobile/screen-reader QA, affiliate redirect/attribution, live publication, Telegram and production deployment NOT TESTED.
+- No live Blogger mutation, no post rewrite, no Telegram, no DNS/security change, no GitLab main mutation and no secret access.
+- Marker: `trtt-blog-github-gitlab-bridge-100-part-roadmap-20261128`
+
+
+## Final mirror verification addendum — 2026-11-28
+- GitHub source head: `d4eaa6c63d9490a74f8b2ddd7c5c548fc2103daf`; GitHub Actions run `46130633931` completed SUCCESS, including package validator and unit-test steps.
+- GitLab mirror branch latest commit: `268f6a8d303a0eb421869c250eaf452dc7733044`; MR !31 remains OPEN for Owner review.
+- Exact content read-back PASS for canonical theme XML, Travelpayout JSON, Amazon JSON and the 100-part roadmap; each GitLab file matched its GitHub source byte-for-byte.
+- Roadmap count check PASS: exactly 100 numbered work units.
+- GitLab MR pipeline `3126319272` / job `python_validation` failed before runner start with `ci_quota_exceeded`; GitLab CI remains NOT PASS due to quota, not a reported source/test assertion.
+- GitHub sync workflow is configured but has not run on GitHub main; `GITLAB_TOKEN` presence/scope NOT VERIFIED. Initial mirror snapshot is committed and reviewable.
+- Current theme and the Owner's 2–3 new news articles remain unchanged. No live Blogger import, page installation, post edits/publication, Telegram, DNS/security changes, GitLab main mutation or secret access.
+- Marker: `trtt-blog-github-gitlab-bridge-final-20261128`
+
+
+## Mirror commit correction — 2026-11-28
+- After the preceding verification entry, the latest append-only GitLab mirror update committed the final build-log and manifest sync as `d1d6a854a6efb302d7fcba5a1181a98d5061e78e`; this supersedes the earlier mirror commit SHA in the previous addendum.
+- The GitHub source commit mirrored by that update is `8d077bb8b45e066798b8840ce999b954bd9f1374`.
+- GitLab MR !31 remains OPEN. Its latest pipeline `3126320700` again failed before runner start with `ci_quota_exceeded`; GitLab CI remains NOT PASS.
+- No live Blogger action or source-theme change was performed.
+
+
+## Mirror trigger scope addendum — 2026-11-28
+- Expanded the one-way mirror workflow to run on pushes to GitHub `main` and the current reviewed feature branch `feature/trtt-blog-command-center-theme-20261128`.
+- This allows the initial reviewed feature-branch snapshot to be mirrored without waiting for PR #3 merge. The workflow still writes only to the dedicated GitLab mirror branch and never writes GitLab main.
+- Manifest now records the actual source branch from `GITHUB_REF_NAME`.
+- Secret `GITLAB_TOKEN` remains unverified until the workflow run reports whether the sync step executed successfully.
+
+
+## GitHub Actions mirror credential check — 2026-11-28
+- The mirror workflow ran on the reviewed feature branch in runs `46131067990` and `46131071172`; both jobs completed SUCCESS.
+- Job logs show `GITLAB_TOKEN` was empty in the runner environment; the credential-check step marked it unavailable and the GitLab push step was SKIPPED. No token value was exposed.
+- Therefore the manual GitLab snapshot/MR is PASS as a committed reviewable copy, but automatic GitHub→GitLab sync is NOT VERIFIED / BLOCKED until the Owner configures the repository Actions secret `GITLAB_TOKEN` with GitLab `write_repository` scope.
+- The workflow is configured for pushes to GitHub main and the current reviewed feature branch; it writes only to the dedicated GitLab mirror branch.

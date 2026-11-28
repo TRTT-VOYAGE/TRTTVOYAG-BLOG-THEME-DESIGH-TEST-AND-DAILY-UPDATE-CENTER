@@ -16,7 +16,7 @@ def main():
  raw=p.read_text(encoding="utf-8")
  try:root=ET.fromstring(raw)
  except ET.ParseError as e:fail(f"XML malformed: {e}")
- for token in ("eval(","location.href","window.location","location.replace","location.assign","deleted='true'",'deleted="true"',"auto-publish","Mitti","Way2Themes","FlightScoutPro","Thinking Room","trttnews24bd.blogspot.com"):
+ for token in ("eval(","location.href","window.location","location.replace","location.assign","deleted='true'",'deleted="true"',"auto-publish","Mitti","Way2Themes","FlightScoutPro","trttnews24bd.blogspot.com","trtt-thinking-room-trigger"):
   if token.lower() in raw.lower():fail("Forbidden theme token: "+token)
  if "https://www.trttvoyage.com/" not in (ROOT/"README.md").read_text(encoding="utf-8"):fail("Official site URL missing from README")
  for c in COLORS:
@@ -28,7 +28,7 @@ def main():
  menu=root.find(".//"+B+"widget[@id='LinkList74']/"+B+"widget-settings")
  if menu is None:fail("Main menu missing")
  m={x.attrib.get("name"):(x.text or "").strip() for x in menu.findall(B+"widget-setting")}
- expected={"text-0":"Home","link-0":"/","text-1":"News","link-1":"/search/label/TRTT%20News24BD","text-2":"Travel","link-2":"/search?q=travel","text-3":"AI","link-3":"/search/label/AI","text-4":"Tools","link-4":"https://cocvghuj-trtt-news-bot.vercel.app/super-app","text-5":"Amazon Picks","link-5":"/p/amazon-picks.html","text-6":"Travel Booking","link-6":"/p/travel-booking.html","text-7":"About","link-7":"/p/about-us.html"}
+ expected={"text-0":"Home","link-0":"/","text-1":"News","link-1":"/search/label/TRTT%20News24BD","text-2":"Travel","link-2":"/search?q=travel","text-3":"AI","link-3":"/search/label/AI","text-4":"Tools","link-4":"https://cocvghuj-trtt-news-bot.vercel.app/super-app","text-5":"About","link-5":"/p/about-us.html"}
  for k,v in expected.items():
   if m.get(k)!=v:fail("Menu mismatch "+k)
  blog=root.find(".//"+B+"widget[@id='Blog1']/"+B+"widget-settings")
@@ -64,5 +64,26 @@ def main():
  t=(ROOT/"blogger/pages/travel-booking.html").read_text(); a=(ROOT/"blogger/pages/amazon-picks.html").read_text()
  if any(x["shortUrl"] not in t for x in partners):fail("Travel page missing an active partner link")
  if any(x["url"] not in a for x in products):fail("Amazon page missing an approved link")
- print("PASS: XML, 20 widget IDs, menu, Blog1 settings, palette, footer privacy, 40 active Travelpayout links, 6 Amazon links and 7 static pages.")
+
+ # Command Center theme contract.
+ if "data:view.isHomepage" not in raw or "data:post.labels any" not in raw or "trttPublicIndexPost" not in raw:fail("Homepage personal-label isolation is missing")
+ for label in ("Diary","My dairy","My Dairy","THINKING ROOM","Thinking Room"):
+  if label not in raw:fail("Homepage exclusion label missing: "+label)
+ if "data:label.name != &quot;TRTT News24BD&quot;" not in raw:fail("Legacy TRTT News label chips are not suppressed")
+ if "id='trtt-theme-toggle'" not in raw or "aria-pressed='false'" not in raw or "trtt-voyage-theme-mode" not in raw:fail("Accessible Dark/Light theme control missing")
+ if "localStorage.setItem(storageKey, nextMode)" not in raw or "matchMedia('(prefers-color-scheme: dark)')" not in raw:fail("Theme preference persistence/system default missing")
+ if raw.count("class='trtt-discover-card'")!=4:fail("Homepage must contain exactly four discovery cards")
+ for route in ("/p/travel-booking.html","/p/amazon-picks.html","/p/privacy-policy.html","/p/disclaimer.html","/p/affiliate-disclosure.html","/p/contact-us.html"):
+  if route not in raw:fail("Homepage/footer destination missing: "+route)
+ if "#PageList1,#Profile1{display:none!important}" not in raw:fail("PageList1/Profile1 should be hidden, not deleted")
+ for u in ("https://www.trttvoyage.com/","https://whatsapp.com/channel/0029Vb8co9VDeONEz0B5e51M","https://t.me/trttnews24bd","https://buymeacoffee.com/engrtaher20"):
+  if u not in raw:fail("Verified public footer URL missing: "+u)
+ for path in ("blogger/theme/archive/TRTT-Voyage-Diamond-Horizon-before-command-center-20261128.xml","blogger/theme/reference/TRTT-Voyage-Generation-2-ULTIMATE-source.xml"):
+  f=ROOT/path
+  if not f.is_file():fail("Theme archive missing: "+path)
+  try:ar=ET.fromstring(f.read_text(encoding="utf-8"))
+  except ET.ParseError as e:fail("Theme archive malformed: "+str(e))
+  if {w.attrib.get("id","") for w in ar.findall(".//"+B+"widget")}!=set(ids):fail("Theme archive widget IDs differ: "+path)
+
+ print("PASS: XML, 20 widget IDs, six-item menu, Blog1, homepage isolation, Dark/Light control, four discovery cards, archives, footer privacy, affiliate catalogs and seven pages.")
 if __name__=="__main__":main()

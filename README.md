@@ -21,18 +21,15 @@ This repository is the Blogger-ready source package for the TRTT Voyage publicat
 | Tests | tests/ | Dependency-free regression tests |
 | CI | .github/workflows/validate.yml | Runs package validation on PRs and main pushes |
 
-## Navigation prepared for Blogger
+## Command Center-approved Diamond Horizon navigation
 
-1. Home
-2. News
-3. Travel
-4. AI
-5. Tools
-6. Amazon Picks
-7. Travel Booking
-8. About
+The top navigation follows the six-item Command Center menu: Home, News, Travel, AI, Tools and About.
 
-Theme page paths: /p/amazon-picks.html, /p/travel-booking.html and /p/about-us.html. Create the Blogger static pages with matching slugs, then confirm final URLs in Blogger before installing the theme. The menu does not create pages automatically.
+The homepage has four discovery cards (News, Travel, AI and Tools). Travel Booking and Amazon Picks are separate hero actions and standalone pages, not extra top-level menu items. News and Travel routes match the approved `blog-control.json` source: `/search/label/TRTT%20News24BD` and `/search?q=travel`.
+
+The theme includes a keyboard-accessible Dark/Light switch with a saved browser preference, filters Diary / My dairy / THINKING ROOM posts from the homepage only, suppresses the legacy TRTT News24BD label chip without changing stored labels, and hides PageList1/Profile1 without deleting their widgets. The footer links to the seven prepared Blogger pages and only verified public TRTT Voyage channels. Pinterest is omitted because no verified public brand URL was supplied.
+
+Theme page paths: /p/amazon-picks.html, /p/travel-booking.html, /p/about-us.html, /p/privacy-policy.html, /p/disclaimer.html, /p/affiliate-disclosure.html and /p/contact-us.html. Create the Blogger static pages with matching slugs, then confirm final URLs in Blogger before installing the theme. The menu does not create pages automatically.
 
 ## Affiliate catalogs
 
@@ -89,7 +86,7 @@ Each article must include exactly one H1, at least six H2 sections (five main se
 - Do not claim Blogger API access or secret availability until a real workflow run verifies it.
 - GitHub Pages/Vercel deployment is not configured by this repository.
 
-See docs/RELEASE-CHECKLIST.md, docs/INTEGRATION-BOUNDARIES.md and docs/BUILD-LOG.md.
+See docs/RELEASE-CHECKLIST.md, docs/INTEGRATION-BOUNDARIES.md, docs/BUILD-LOG.md and docs/TRTT-DIAMOND-HORIZON-COMMAND-CENTER-THEME-2026-11-28.md.
 
 **TRTT Voyage — ONE TEAM. ONE VISION. ONE JOURNEY.**
 
@@ -104,4 +101,24 @@ This Blogger module is connected to the TRTT Voyage project through manual, vers
 - [Amazon Picks](https://github.com/TRTT-VOYAGE/AMAZON)
 - [Bridge specification](docs/DIAMOND-KING-BRIDGE-001.md)
 
-This is not automatic data synchronization or ChatGPT Memory synchronization.
+The initial GitLab snapshot is a manually reviewed source copy. A one-way GitHub→GitLab Actions workflow is configured for GitHub main pushes, but automatic sync is NOT VERIFIED until the GITLAB_TOKEN secret and a successful workflow run are confirmed. This does not synchronize ChatGPT Memory.
+
+
+## GitHub ↔ GitLab Blogger source bridge
+
+GitHub is the authoritative source. The current reviewed Blogger package snapshot is mirrored into the existing private GitLab project at `integrations/trttvoyag-blog/`.
+
+- GitHub source: [TRTTVOYAG-BLOG](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG)
+- GitHub theme package PR: [#3](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG/pull/3)
+- GitLab destination: [TRTT voyage](https://gitlab.com/trttnews24bd-group/Cocvghuj-trtt-news-bot)
+- GitLab snapshot MR: [!31](https://gitlab.com/trttnews24bd-group/Cocvghuj-trtt-news-bot/-/merge_requests/31)
+- GitLab branch: `feature/trtt-blog-github-gitlab-bridge-20261128`
+- Mirror folder: `integrations/trttvoyag-blog/`
+
+The initial source snapshot is copied from GitHub commit `5a9d682026381dcbd23822150f27e0a5beaa4059`. The current theme is unchanged in the mirror. GitHub remains the source of truth; GitLab is a one-way backup/review mirror, never a competing edit source. The automated GitHub Actions sync is configured to update only the dedicated GitLab mirror branch after pushes to GitHub `main` or the active reviewed feature branch. It requires the GitHub Actions secret `GITLAB_TOKEN`; the latest workflow run showed the variable was empty and skipped the sync step. Configure the repository secret with GitLab `write_repository` scope before relying on automatic sync. No GitLab token value is stored in this repository.
+
+The mirror workflow does not run Blogger draft/publish scripts, does not update GitLab `main` directly and does not publish Blogger content. Owner reviews and merges the GitLab MR. See [bridge operations](docs/DIAMOND-KING-BRIDGE-001.md).
+
+## 100-part improvement roadmap
+
+The current Diamond Horizon package is frozen for the Owner's first live installation. The 100-unit roadmap is planning only; no redesign, rewrite of the 2–3 new news articles, or Blogger live mutation is included. [Open the roadmap](docs/100-PART-TRTT-BLOG-QUALITY-ROADMAP-001.md).

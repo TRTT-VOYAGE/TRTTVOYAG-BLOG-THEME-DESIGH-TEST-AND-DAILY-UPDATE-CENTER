@@ -51,3 +51,25 @@ Brand: TRTT Voyage — From Vision to Global Brand! Explore Beyond. Discover Eve
 
 ## Append-only project trace
 For every substantive project change, append a dated record to docs/BUILD-LOG.md and to the Command Center memory log/HTML trace. Never rewrite historical entries.
+
+
+## GitHub ↔ GitLab Blogger mirror
+- GitHub `TRTT-VOYAGE/TRTTVOYAG-BLOG` is the canonical source.
+- The existing private GitLab project `trttnews24bd-group/Cocvghuj-trtt-news-bot` receives this repository under `integrations/trttvoyag-blog/`.
+- Use the dedicated branch `feature/trtt-blog-github-gitlab-bridge-20261128`; never write GitLab main directly.
+- The sync direction is GitHub → GitLab only. Do not edit the mirror copy in GitLab.
+- The sync workflow requires the GitHub Actions secret `GITLAB_TOKEN`; never assume it exists, reveal it or print it. If missing, skip the sync and report NOT VERIFIED.
+- The mirror workflow must never execute Blogger draft/publish or Telegram jobs.
+- Keep the existing GitLab root site, legacy theme, pipelines and data untouched.
+
+## Current live-theme freeze
+- Preserve the current Diamond Horizon theme as-is for the Owner's first live installation.
+- Preserve the 2–3 new news articles identified by the Owner; do not rewrite, delete, re-date, re-label or republish them during theme adaptation.
+- The next theme is a separate input artifact; inspect it before estimating adaptation time.
+- The 100-part roadmap is planning only until the Owner starts each unit.
+
+## Optional Gemini review
+- The Owner requested Gemini as an optional second-opinion reviewer.
+- Use only a free, authorized access path and public, non-sensitive artifacts.
+- No Gemini connector/API key is assumed or verified. Never send secrets, credentials, private Blogger data or personal drafts to a second model.
+- Diamond King remains responsible for implementation, validation and evidence; the Owner remains final decision-maker.

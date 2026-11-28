@@ -31,4 +31,32 @@ class BlogPackageTests(unittest.TestCase):
   for bad in ("facebook.com","linkedin.com/in/","+39","engrtaher2017@gmail.com"):self.assertNotIn(bad,raw)
  def test_draft_script_is_draft_only(self):
   raw=(ROOT/"scripts/create_blogger_html_draft.py").read_text();self.assertIn("isDraft=True",raw);self.assertNotIn("posts().publish",raw)
+
+ def test_command_center_six_item_menu_and_routes(self):
+  root=ET.fromstring((ROOT/"blogger/theme/TRTT-Voyage-Diamond-Horizon.xml").read_text())
+  node=root.find(".//"+B+"widget[@id='LinkList74']/"+B+"widget-settings")
+  values={x.attrib.get("name"):(x.text or "").strip() for x in node.findall(B+"widget-setting")}
+  self.assertEqual([values.get(f"text-{i}") for i in range(6)],["Home","News","Travel","AI","Tools","About"])
+  self.assertEqual(values.get("link-1"),"/search/label/TRTT%20News24BD")
+  self.assertEqual(values.get("link-2"),"/search?q=travel")
+ def test_homepage_personal_label_filter_is_scoped(self):
+  raw=(ROOT/"blogger/theme/TRTT-Voyage-Diamond-Horizon.xml").read_text()
+  self.assertIn("data:view.isHomepage",raw);self.assertIn("data:post.labels any",raw);self.assertIn("trttPublicIndexPost",raw)
+  for label in ("Diary","My dairy","My Dairy","THINKING ROOM","Thinking Room"):self.assertIn(label,raw)
+ def test_legacy_news_label_chip_is_hidden_without_deleting_label(self):
+  raw=(ROOT/"blogger/theme/TRTT-Voyage-Diamond-Horizon.xml").read_text()
+  self.assertIn('data:label.name != &quot;TRTT News24BD&quot;',raw);self.assertIn("data:label.url",raw)
+ def test_dark_light_theme_toggle_is_accessible_and_persistent(self):
+  raw=(ROOT/"blogger/theme/TRTT-Voyage-Diamond-Horizon.xml").read_text()
+  for token in ("id='trtt-theme-toggle'","aria-pressed='false'","aria-label='Toggle dark and light theme'","trtt-voyage-theme-mode","localStorage.setItem(storageKey, nextMode)","matchMedia('(prefers-color-scheme: dark)')"):self.assertIn(token,raw)
+ def test_homepage_discovery_cards_and_footer_pages(self):
+  raw=(ROOT/"blogger/theme/TRTT-Voyage-Diamond-Horizon.xml").read_text();self.assertEqual(raw.count("class='trtt-discover-card'"),4)
+  for route in ("/p/travel-booking.html","/p/amazon-picks.html","/p/privacy-policy.html","/p/disclaimer.html","/p/affiliate-disclosure.html","/p/contact-us.html"):self.assertIn(route,raw)
+  for url in ("https://www.trttvoyage.com/","https://whatsapp.com/channel/0029Vb8co9VDeONEz0B5e51M","https://t.me/trttnews24bd","https://buymeacoffee.com/engrtaher20"):self.assertIn(url,raw)
+ def test_theme_archives_are_valid_and_preserve_widget_ids(self):
+  current=ET.fromstring((ROOT/"blogger/theme/TRTT-Voyage-Diamond-Horizon.xml").read_text())
+  current_ids={w.attrib["id"] for w in current.findall(".//"+B+"widget")}
+  for rel in ("blogger/theme/archive/TRTT-Voyage-Diamond-Horizon-before-command-center-20261128.xml","blogger/theme/reference/TRTT-Voyage-Generation-2-ULTIMATE-source.xml"):
+   ar=ET.fromstring((ROOT/rel).read_text());self.assertEqual({w.attrib["id"] for w in ar.findall(".//"+B+"widget")},current_ids)
+
 if __name__=="__main__":unittest.main()
