@@ -37,6 +37,12 @@ def main():
  for k in ("showAuthor","showTimestamp","showLabels","showCommentLink"):
   if bs.get(k)!="true":fail("Blog1 "+k+" must be true")
  if bs.get("showShareButtons")!="false":fail("Blog share buttons must be false")
+ blog_widget=root.find(".//"+B+"widget[@id='Blog1']")
+ includes={x.attrib.get("id","") for x in blog_widget.findall(B+"includable")}
+ required_includes={"main","post","postsLoop","comments","pagination","feedLinks","status-message","nextprev","postMetadataJSON","commentForm"}
+ if required_includes-includes:fail("Blog1 includables missing: "+", ".join(sorted(required_includes-includes)))
+ for bad in ("adsbygoogle","facebook.com","twitter.com/share","pinterest.com/pin","linkedin.com/share","disqus.com","nth.png","lh3.googleusercontent.com"):
+  if bad in raw.lower():fail("Unapproved ad/social/placeholder asset remains in theme: "+bad)
  for u in ("https://whatsapp.com/channel/0029Vb8co9VDeONEz0B5e51M","https://t.me/trttnews24bd","https://buymeacoffee.com/engrtaher20"):
   if u not in raw:fail("Approved public footer link missing")
  for bad in ("facebook.com","linkedin.com/in/","+39","engrtaher2017@gmail.com"):
