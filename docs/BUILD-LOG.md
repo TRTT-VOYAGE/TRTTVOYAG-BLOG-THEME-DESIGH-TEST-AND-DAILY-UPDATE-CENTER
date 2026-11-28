@@ -170,3 +170,12 @@
 - Files: add `docs/BLOGGER-FRONTEND-ARCHITECTURE-PLAN-001.md`; append this record to BUILD-LOG. No existing theme, article, page, affiliate catalog or workflow modified.
 - Verification: repository baseline and source docs inspected. Plan validation is documentary; XML compiler/import, browser/device behavior, Blogger live routes and Blogger draft creation remain NOT TESTED/NOT VERIFIED.
 - Marker: trtt-blogger-frontend-architecture-plan-20261128
+
+
+## Architecture plan CI and mirror verification — 2026-11-28
+- GitHub PR #6: https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG/pull/6 remains OPEN/unmerged.
+- GitHub Actions validation run `46150824295` completed SUCCESS. Job `validate`, including `python scripts/validate_blog_package.py` and `python -m unittest discover -s tests -v`, completed successfully.
+- GitLab mirror MR !31 refreshed with the architecture plan and mirrored BUILD-LOG. Mirror commit: `9acb2ea95c165124cdb7dd1526f2213bbed63ddd`. Exact plan read-back matched the GitHub source content.
+- GitLab pipeline `3126712201` / job `18452146403` failed before runner start with `ci_quota_exceeded`; GitLab CI is NOT PASS due to quota, not a reported test assertion failure.
+- No GitLab main merge, Blogger theme import, live post/page mutation, Blogger DRAFT creation, live publication or Telegram delivery.
+- Marker: trtt-blogger-frontend-architecture-plan-ci-mirror-20261128
