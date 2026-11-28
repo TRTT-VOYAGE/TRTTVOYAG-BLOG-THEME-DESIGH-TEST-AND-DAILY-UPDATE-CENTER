@@ -103,3 +103,17 @@
 - **Verification at entry:** GitLab branch/MR creation PASS; GitHub source PR #3 remains separate. GitLab file-by-file read-back, MR pipeline and GitHub workflow execution pending.
 - **NOT TESTED:** live Blogger import/pages, live routes, theme compiler, browser/device QA, affiliate redirect/attribution, GitHub Actions secret availability, automated sync, Gemini access, production deployment, live post or Telegram.
 - **Safety:** no merge, live Blogger mutation, publish, Telegram, DNS/security, secret access or GitLab default-branch change.
+
+
+## Verification addendum — GitHub/GitLab Blogger bridge and 100-part roadmap — 2026-11-28
+- GitHub PR #3 remains OPEN/mergeable; latest source head before this addendum: `3b93f1cfd9c054303f88524282371db8d8a4adc8`.
+- GitHub Actions run `46130472481` completed SUCCESS on that head. Package validator and unit-test steps PASS.
+- GitLab mirror branch `feature/trtt-blog-github-gitlab-bridge-20261128`; MR !31 OPEN. Latest mirrored snapshot commit at verification: `99b8d5ec58eb50fe2e39e746b5bc1d3b1f3a4e4a`.
+- Exact GitHub/GitLab content comparison PASS for the canonical theme XML (56,965 characters), Travelpayout catalog, Amazon catalog and 100-part roadmap. GitLab tree confirms the package is isolated under `integrations/trttvoyag-blog/`.
+- GitLab MR pipeline `3126314864` failed before runner start with `ci_quota_exceeded`; this is an infrastructure quota blocker, not evidence of a test failure. GitLab CI status NOT PASS.
+- GitHub→GitLab sync workflow is configured on GitHub main pushes; `GITLAB_TOKEN` secret presence and write scope NOT VERIFIED. The manual initial snapshot is present.
+- Roadmap contains 100 numbered work units across 10 phases; planning only. Current theme remains unchanged and Owner's 2–3 new news articles are protected.
+- Gemini optional review lane documented; connector/API availability NOT TESTED.
+- Blogger live import, static page installation, actual Blogger rendering/routes, browser/mobile/screen-reader QA, affiliate redirect/attribution, live publication, Telegram and production deployment NOT TESTED.
+- No live Blogger mutation, no post rewrite, no Telegram, no DNS/security change, no GitLab main mutation and no secret access.
+- Marker: `trtt-blog-github-gitlab-bridge-100-part-roadmap-20261128`
