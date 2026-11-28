@@ -83,3 +83,19 @@ The final English HTML article must contain:
 
 **Decision:** Research brief complete / blocked / rejected  
 **Unresolved items:**
+
+
+## Research record — Su Nuraxi di Barumini visitor guide — 2026-11-28
+
+- **Working title:** Su Nuraxi di Barumini: A Visitor’s Guide to Sardinia’s Nuragic Heritage
+- **Section / reader:** Travel; independent travellers interested in Sardinian archaeology and cultural heritage.
+- **Why useful:** Evergreen visitor guide based on the official site operator and UNESCO heritage record; operational details are clearly dated and qualified.
+- **Primary / official sources checked 2026-11-28:**
+  - UNESCO World Heritage Centre, https://whc.unesco.org/en/list/833 — site inscription 1997; Bronze Age nuraghi and significance of the complex.
+  - Fondazione Barumini, https://www.fondazionebarumini.it/en/su-nuraxi-of-barumini/ — guided visit requirement, languages currently listed, site description.
+  - Fondazione Barumini, https://www.fondazionebarumini.it/en/tickets-and-opening-hours/ — current tour frequency/duration, bad-weather restrictions, combined ticket scope, group booking note, visitor advice. Recheck before publication because schedules and prices may change.
+- **Image:** https://upload.wikimedia.org/wikipedia/commons/d/d0/Site_nuragique_de_Barumini_Su_Nuraxi_en_Sardaigne%2C_Italie_-049.JPG?utm_campaign=index&utm_content=original&utm_source=commons.wikimedia.org — author Domimf, Wikimedia Commons, CC BY-SA 3.0. Attribution and license link included in the HTML; no modifications made. File page: https://commons.wikimedia.org/wiki/File:Site_nuragique_de_Barumini_Su_Nuraxi_en_Sardaigne,_Italie_-049.JPG
+- **Affiliate controls:** No affiliate links used; no prices, ratings, commissions or live availability claims.
+- **Proposed HTML:** blog/drafts/2026-11-28-su-nuraxi-barumini-guide.html
+- **Validation / Blogger:** Pending repository validator, unit tests, workflow/PR checks and Owner merge. No Blogger DRAFT Post ID yet; Blogger status NOT TESTED. Live publication and Telegram are not authorized.
+- **Marker:** trtt-su-nuraxi-article-research-20261128
