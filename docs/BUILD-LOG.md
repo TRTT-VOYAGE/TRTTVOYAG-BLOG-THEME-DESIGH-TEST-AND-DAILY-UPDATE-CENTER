@@ -117,3 +117,14 @@
 - Blogger live import, static page installation, actual Blogger rendering/routes, browser/mobile/screen-reader QA, affiliate redirect/attribution, live publication, Telegram and production deployment NOT TESTED.
 - No live Blogger mutation, no post rewrite, no Telegram, no DNS/security change, no GitLab main mutation and no secret access.
 - Marker: `trtt-blog-github-gitlab-bridge-100-part-roadmap-20261128`
+
+
+## Final mirror verification addendum — 2026-11-28
+- GitHub source head: `d4eaa6c63d9490a74f8b2ddd7c5c548fc2103daf`; GitHub Actions run `46130633931` completed SUCCESS, including package validator and unit-test steps.
+- GitLab mirror branch latest commit: `268f6a8d303a0eb421869c250eaf452dc7733044`; MR !31 remains OPEN for Owner review.
+- Exact content read-back PASS for canonical theme XML, Travelpayout JSON, Amazon JSON and the 100-part roadmap; each GitLab file matched its GitHub source byte-for-byte.
+- Roadmap count check PASS: exactly 100 numbered work units.
+- GitLab MR pipeline `3126319272` / job `python_validation` failed before runner start with `ci_quota_exceeded`; GitLab CI remains NOT PASS due to quota, not a reported source/test assertion.
+- GitHub sync workflow is configured but has not run on GitHub main; `GITLAB_TOKEN` presence/scope NOT VERIFIED. Initial mirror snapshot is committed and reviewable.
+- Current theme and the Owner's 2–3 new news articles remain unchanged. No live Blogger import, page installation, post edits/publication, Telegram, DNS/security changes, GitLab main mutation or secret access.
+- Marker: `trtt-blog-github-gitlab-bridge-final-20261128`
