@@ -159,3 +159,14 @@
 - No existing theme, posts, page sources, affiliate catalogs, workflow or Blogger account state changed.
 - Validation expected through the repository PR workflow: package validator and unit tests. Blogger HTML validation applies only after a fully researched article exists.
 - Marker: trtt-blogger-editorial-intake-brief-20261128
+
+
+## Blogger frontend architecture plan — 2026-11-28
+- Project: DR-TRTT-OPS-001.
+- Owner trigger: "দাও বস" — proceed with the previously proposed TRTT Blogger frontend architecture plan.
+- GitHub-first audit: inspected repository instructions, README, main branch, open PR list, PR #5, Diamond Horizon theme source, 100-part quality roadmap, theme design brief, release checklist, build log and workflows.
+- Baseline: main SHA `ecf2f46984ec008b3f06e7d3685fc63ffa9a37a2`; no open PRs at inspection. PR #5 is CLOSED/MERGED at that SHA; this does not prove a Blogger DRAFT exists.
+- Decisions: Blogger uses an XML theme containing Blogger-compatible HTML, CSS in b:skin and guarded JavaScript, not a standalone three-file site. Preserve the Diamond Horizon candidate, 20 observed widget IDs, native Blog1 behavior, existing posts/pages/affiliate catalogs and the current-live-theme freeze. No live theme import or Blogger account change.
+- Files: add `docs/BLOGGER-FRONTEND-ARCHITECTURE-PLAN-001.md`; append this record to BUILD-LOG. No existing theme, article, page, affiliate catalog or workflow modified.
+- Verification: repository baseline and source docs inspected. Plan validation is documentary; XML compiler/import, browser/device behavior, Blogger live routes and Blogger draft creation remain NOT TESTED/NOT VERIFIED.
+- Marker: trtt-blogger-frontend-architecture-plan-20261128
