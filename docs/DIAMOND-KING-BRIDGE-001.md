@@ -78,7 +78,7 @@ The canonical Blogger theme incorporates the Command Center Diamond Horizon desi
 - GitLab review: [MR !31](https://gitlab.com/trttnews24bd-group/Cocvghuj-trtt-news-bot/-/merge_requests/31).
 - Mirror root: `integrations/trttvoyag-blog/`.
 - Initial mirror commit: `89f8bb1747b88e78ce6d22e20357d79c376df264`.
-- The GitHub Actions workflow `.github/workflows/sync-gitlab-mirror.yml` runs only after a push to GitHub `main`. It updates the dedicated GitLab mirror branch, never GitLab `main`.
+- The GitHub Actions workflow `.github/workflows/sync-gitlab-mirror.yml` runs after pushes to GitHub `main` or the active reviewed feature branch. It updates the dedicated GitLab mirror branch, never GitLab `main`.
 - Required GitHub Actions secret: `GITLAB_TOKEN`, with GitLab `write_repository` permission. Secret presence and permission scope are NOT VERIFIED by this chat. The workflow fails closed if it is absent; it never prints the value.
 - Sync is one-way: GitHub → GitLab. Do not edit the mirror folder in GitLab. Changes must be made in GitHub and mirrored forward.
 - The initial snapshot is committed and reviewable. The GitLab MR must be Owner-merged. Automatic subsequent sync is NOT VERIFIED until a GitHub Actions run succeeds using the configured secret.
