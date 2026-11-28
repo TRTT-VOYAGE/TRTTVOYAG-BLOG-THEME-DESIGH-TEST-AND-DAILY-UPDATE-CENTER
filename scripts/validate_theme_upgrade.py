@@ -36,7 +36,7 @@ def validate():
         check(forbidden.lower() not in raw.lower(), "Forbidden code/token in theme: " + forbidden)
     check("TRTT%20News24BD" in raw and "/search?q=travel" in raw, "Approved News/Travel routes changed")
     check("trttPublicIndexPost" in raw and "THINKING ROOM" in raw, "Homepage personal-content isolation missing")
-    check("blogger/pages/diary.html" and "blogger/pages/thinking-room.html", "Journal source pages missing")
+    check((ROOT / "blogger/pages/diary.html").is_file() and (ROOT / "blogger/pages/thinking-room.html").is_file(), "Journal source pages missing")
     return len(ids)
 
 if __name__ == "__main__":
