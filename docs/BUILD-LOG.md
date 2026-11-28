@@ -22,3 +22,13 @@
 - An initial CI attempt failed because the validator incorrectly expected a hardcoded canonical website URL inside the theme. The validator was corrected to check the official URL in README instead; the next run passed. No source data was changed for that correction.
 - Full Blog1 widget hardening addendum: complete Blogger post/comments/comment-form/pagination/feed/status/metadata includables retained; legacy ad, Disqus, social-share and placeholder image fallbacks removed; Blog1 share setting remains false. Revalidation is pending after this addendum.
 - Live Blogger template compiler/import, Layout, actual comments/pagination, browser/mobile rendering, Blogger API access, secrets, theme import and page installation remain NOT TESTED.
+
+
+## Verification addendum — 2026-11-28 — Blog1 hardening PASS
+- Replaced the reduced Blog1 display loop with a full Blogger widget structure for post rendering, comments, comment form, pagination, feed links, status messages, next/previous navigation and post metadata JSON.
+- Removed unused ad, Disqus, social-share and placeholder-image fallback includes. Blog share setting remains false.
+- Added regression assertions for required Blog1 includables and a separate four-case test suite for Blogger draft validation and unsafe HTML rejection.
+- Latest GitHub Actions run: 46105082563 — SUCCESS.
+- Package validator: PASS.
+- Unit tests: PASS — 13 tests.
+- Blogger live compiler/import, Layout, real comments/pagination, browser/mobile rendering and API credentials remain NOT TESTED.
