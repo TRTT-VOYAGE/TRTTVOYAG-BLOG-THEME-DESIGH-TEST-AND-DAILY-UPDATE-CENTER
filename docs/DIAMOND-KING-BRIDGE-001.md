@@ -34,3 +34,8 @@ Cross-repository references may identify project code, system ID, record type/ID
 
 ## Operational rule
 Every substantive task must be recorded append-only in this repository's docs/BUILD-LOG.md and in the Command Center memory log/HTML trace. Preserve previous records.
+
+
+## Final central bridge merge — 2026-11-28
+
+The Command Center fifth-module bridge PR #112 has merged to main at `6eb0cc4fc0b2445a596e7823a89a026db2d065c5`. The central machine-readable registry now includes TRTTVOYAG-BLOG as module five. This is a manual version-controlled source bridge, not automatic synchronization. Blogger theme import and page installation remain NOT TESTED.
