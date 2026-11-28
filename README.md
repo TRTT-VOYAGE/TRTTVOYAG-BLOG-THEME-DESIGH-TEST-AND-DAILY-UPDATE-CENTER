@@ -58,7 +58,7 @@ This package is an outbound referral directory. It does not provide live fare se
 - Palette: #E98BAF, #B77991, #D6A542, #11152D, #FFFFFF, with restrained #67E8F9 and #FFD700 accents.
 - Mobile-first, responsive, system fonts, no external CSS/JavaScript library.
 - Preserves 20 observed Blogger widget IDs.
-- Uses Blogger's native Blog widget rendering rather than a reduced custom post loop, leaving comments, pagination and metadata to Blogger's native widget implementation.
+- Includes a complete Blog1 widget path for posts, comments, comment form, pagination, feed links, status messages, next/previous navigation and post metadata JSON; unused ad, Disqus and social-share includes are removed.
 - Thinking Room and personal diary content remain separate.
 - Footer contains only the verified public WhatsApp Channel, Telegram Channel and Buy Me a Coffee links. No personal WhatsApp number, personal LinkedIn profile or unverified Pinterest URL is included.
 - No redirect, auto-publish, delete behavior, eval(), location.href or secret values.
