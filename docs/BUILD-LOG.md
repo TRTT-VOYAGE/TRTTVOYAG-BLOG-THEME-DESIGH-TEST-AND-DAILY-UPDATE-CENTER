@@ -65,3 +65,16 @@
 - GitHub Actions PR validation passed on the final reviewed package head (run 46105560097).
 - Blogger theme import, static page installation, live rendering, comments, page routing, API secret availability and production deployment remain NOT TESTED. GitHub source merge is not a live Blogger deployment.
 - No live Blogger post, Telegram message, DNS/security change or production deployment was performed.
+
+
+## 2026-11-28 — Command Center Diamond Horizon theme memory applied
+- **Trigger:** Owner asked to start with the Blogger theme remembered inside the Diamond King Command Center.
+- **Source of truth:** Command Center memory identifies the original Diamond Horizon source in Cocvghuj-trtt-news-bot PR #141 (commit `289416b757a5fc6e3b9f7c6c6ab8b06171d7970b`). The separate Command Center theme backup is the Mitti Free Version rollback archive, not the active Diamond Horizon design.
+- **Design port:** six-item Home/News/Travel/AI/Tools/About menu using the approved menu source; homepage News/Travel/AI/Tools cards; separate Travel Booking and Amazon Picks hero actions; persistent accessible Dark/Light mode; responsive horizontal navigation; footer links to existing policy/contact pages and verified public brand channels.
+- **Privacy:** homepage-only exclusion for Diary, My dairy and THINKING ROOM labels; legacy TRTT News24BD chips suppressed without changing post labels; PageList1/Profile1 hidden without deletion; ReportAbuse1 retained.
+- **Preservation:** previous 49,832-byte package theme archived at `blogger/theme/archive/TRTT-Voyage-Diamond-Horizon-before-command-center-20261128.xml`; original Diamond Horizon source archived at `blogger/theme/reference/TRTT-Voyage-Generation-2-ULTIMATE-source.xml`; all 20 widget IDs and the hardened full Blog1 implementation retained.
+- **Files:** canonical theme, source archives, validator, regression tests, README, release checklist, build log, bridge guide and design review.
+- **Branch:** `feature/trtt-blog-command-center-theme-20261128`; Command Center memory branch `feature/trtt-blog-command-center-theme-memory-20261128`.
+- **Verification:** GitHub source write/read-back and CI to be recorded after commit. Blogger proprietary compiler/import, Layout editor, static-page installation, live menu resolution, browser/device/screen-reader QA, affiliate redirect/attribution and production deployment NOT TESTED.
+- **Boundaries:** no live Blogger theme import, page installation, post publication, Telegram delivery, DNS/security/account change, GitLab sync or secret access.
+- **Marker:** `trtt-blog-command-center-theme-restore-20261128`
