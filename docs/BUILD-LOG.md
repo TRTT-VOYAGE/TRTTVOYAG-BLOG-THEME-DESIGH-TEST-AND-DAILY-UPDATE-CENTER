@@ -149,3 +149,13 @@
 - Job logs show `GITLAB_TOKEN` was empty in the runner environment; the credential-check step marked it unavailable and the GitLab push step was SKIPPED. No token value was exposed.
 - Therefore the manual GitLab snapshot/MR is PASS as a committed reviewable copy, but automatic GitHub→GitLab sync is NOT VERIFIED / BLOCKED until the Owner configures the repository Actions secret `GITLAB_TOKEN` with GitLab `write_repository` scope.
 - The workflow is configured for pushes to GitHub main and the current reviewed feature branch; it writes only to the dedicated GitLab mirror branch.
+
+
+## Blogger editorial intake brief — 2026-11-28
+- Added blog/drafts/ARTICLE-RESEARCH-BRIEF.md as a research/review worksheet, not an article and not an HTML file. It cannot accidentally trigger the Blogger draft workflow.
+- Updated the drafts README to require the worksheet before article HTML is prepared.
+- The repository had no article HTML, no selected topic/source packet, and no cleared real image. Therefore no publishable article was fabricated and no Blogger draft was attempted.
+- The worksheet captures primary-source claim mapping, checked dates, image rights, editorial structure, affiliate restrictions, validation and draft handoff evidence.
+- No existing theme, posts, page sources, affiliate catalogs, workflow or Blogger account state changed.
+- Validation expected through the repository PR workflow: package validator and unit tests. Blogger HTML validation applies only after a fully researched article exists.
+- Marker: trtt-blogger-editorial-intake-brief-20261128
