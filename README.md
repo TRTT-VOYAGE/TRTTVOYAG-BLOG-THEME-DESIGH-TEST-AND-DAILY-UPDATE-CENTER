@@ -92,3 +92,16 @@ Each article must include exactly one H1, at least six H2 sections (five main se
 See docs/RELEASE-CHECKLIST.md, docs/INTEGRATION-BOUNDARIES.md and docs/BUILD-LOG.md.
 
 **TRTT Voyage — ONE TEAM. ONE VISION. ONE JOURNEY.**
+
+
+## Diamond King multi-repository bridge
+
+This Blogger module is connected to the TRTT Voyage project through manual, version-controlled references. The Command Center remains the canonical memory and governance hub. The authoritative affiliate source catalogs remain in their own repositories.
+
+- [Diamond King Command Center](https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6)
+- [Learning Journey](https://github.com/TRTT-VOYAGE/diamond-raja-diamond-king-learning-journey)
+- [Travelpayout](https://github.com/TRTT-VOYAGE/Travelpayout)
+- [Amazon Picks](https://github.com/TRTT-VOYAGE/AMAZON)
+- [Bridge specification](docs/DIAMOND-KING-BRIDGE-001.md)
+
+This is not automatic data synchronization or ChatGPT Memory synchronization.
