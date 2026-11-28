@@ -101,7 +101,7 @@ This Blogger module is connected to the TRTT Voyage project through manual, vers
 - [Amazon Picks](https://github.com/TRTT-VOYAGE/AMAZON)
 - [Bridge specification](docs/DIAMOND-KING-BRIDGE-001.md)
 
-This is not automatic data synchronization or ChatGPT Memory synchronization.
+The initial GitLab snapshot is a manually reviewed source copy. A one-way GitHub→GitLab Actions workflow is configured for GitHub main pushes, but automatic sync is NOT VERIFIED until the GITLAB_TOKEN secret and a successful workflow run are confirmed. This does not synchronize ChatGPT Memory.
 
 
 ## GitHub ↔ GitLab Blogger source bridge
