@@ -28,7 +28,7 @@ def main():
  menu=root.find(".//"+B+"widget[@id='LinkList74']/"+B+"widget-settings")
  if menu is None:fail("Main menu missing")
  m={x.attrib.get("name"):(x.text or "").strip() for x in menu.findall(B+"widget-setting")}
- expected={"text-0":"Home","link-0":"/","text-1":"News","link-1":"/search/label/News","text-2":"Travel","link-2":"/search/label/Travel","text-3":"AI","link-3":"/search/label/AI","text-4":"Tools","link-4":"https://cocvghuj-trtt-news-bot.vercel.app/super-app","text-5":"Amazon Picks","link-5":"/p/amazon-picks.html","text-6":"Travel Booking","link-6":"/p/travel-booking.html","text-7":"About","link-7":"/p/about-us.html"}
+ expected={"text-0":"Home","link-0":"/","text-1":"News","link-1":"/search/label/TRTT%20News24BD","text-2":"Travel","link-2":"/search?q=travel","text-3":"AI","link-3":"/search/label/AI","text-4":"Tools","link-4":"https://cocvghuj-trtt-news-bot.vercel.app/super-app","text-5":"Amazon Picks","link-5":"/p/amazon-picks.html","text-6":"Travel Booking","link-6":"/p/travel-booking.html","text-7":"About","link-7":"/p/about-us.html"}
  for k,v in expected.items():
   if m.get(k)!=v:fail("Menu mismatch "+k)
  blog=root.find(".//"+B+"widget[@id='Blog1']/"+B+"widget-settings")
