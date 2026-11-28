@@ -128,3 +128,10 @@
 - GitHub sync workflow is configured but has not run on GitHub main; `GITLAB_TOKEN` presence/scope NOT VERIFIED. Initial mirror snapshot is committed and reviewable.
 - Current theme and the Owner's 2–3 new news articles remain unchanged. No live Blogger import, page installation, post edits/publication, Telegram, DNS/security changes, GitLab main mutation or secret access.
 - Marker: `trtt-blog-github-gitlab-bridge-final-20261128`
+
+
+## Mirror commit correction — 2026-11-28
+- After the preceding verification entry, the latest append-only GitLab mirror update committed the final build-log and manifest sync as `d1d6a854a6efb302d7fcba5a1181a98d5061e78e`; this supersedes the earlier mirror commit SHA in the previous addendum.
+- The GitHub source commit mirrored by that update is `8d077bb8b45e066798b8840ce999b954bd9f1374`.
+- GitLab MR !31 remains OPEN. Its latest pipeline `3126320700` again failed before runner start with `ci_quota_exceeded`; GitLab CI remains NOT PASS.
+- No live Blogger action or source-theme change was performed.
