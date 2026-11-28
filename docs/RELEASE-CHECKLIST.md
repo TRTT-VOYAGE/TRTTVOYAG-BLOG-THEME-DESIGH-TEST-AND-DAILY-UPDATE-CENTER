@@ -26,3 +26,16 @@ The theme expects /p/<slug>.html. A GitHub commit does not create Blogger pages.
 Telegram forwarding is separate and requires an explicit trigger after the post is confirmed LIVE. Record actual publication/delivery evidence in Command Center memory and HTML trace.
 
 No DNS change, production deployment, direct theme import, live publication, Telegram message, payment/checkout or unverified affiliate claim is included in this repository task.
+
+
+## Diamond Horizon Command Center theme preview
+- [ ] Review six top-level links: Home, News, Travel, AI, Tools, About.
+- [ ] Verify four homepage discovery cards and separate Travel Booking/Amazon Picks hero actions.
+- [ ] Verify Dark/Light switch with keyboard, system default, persistence and blocked-storage fallback.
+- [ ] Confirm Diary, My dairy and THINKING ROOM posts are absent from homepage cards but their own label/post routes remain accessible.
+- [ ] Confirm legacy TRTT News24BD label chips are hidden without modifying post labels.
+- [ ] Confirm PageList1/Profile1 are hidden and retained; ReportAbuse1 remains.
+- [ ] Confirm all footer page slugs and public links; no personal WhatsApp/LinkedIn or guessed Pinterest URL.
+- [ ] Run XML parser, package validator and regression suite.
+- [ ] Export current live Blogger XML and record existing layout/widgets/pages before any import.
+- [ ] Obtain separate Owner approval before Blogger theme import or page installation.
