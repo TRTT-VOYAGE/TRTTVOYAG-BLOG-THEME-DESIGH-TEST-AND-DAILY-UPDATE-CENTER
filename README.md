@@ -21,18 +21,15 @@ This repository is the Blogger-ready source package for the TRTT Voyage publicat
 | Tests | tests/ | Dependency-free regression tests |
 | CI | .github/workflows/validate.yml | Runs package validation on PRs and main pushes |
 
-## Navigation prepared for Blogger
+## Command Center-approved Diamond Horizon navigation
 
-1. Home
-2. News
-3. Travel
-4. AI
-5. Tools
-6. Amazon Picks
-7. Travel Booking
-8. About
+The top navigation follows the six-item Command Center menu: Home, News, Travel, AI, Tools and About.
 
-Theme page paths: /p/amazon-picks.html, /p/travel-booking.html and /p/about-us.html. Create the Blogger static pages with matching slugs, then confirm final URLs in Blogger before installing the theme. The menu does not create pages automatically.
+The homepage has four discovery cards (News, Travel, AI and Tools). Travel Booking and Amazon Picks are separate hero actions and standalone pages, not extra top-level menu items. News and Travel routes match the approved `blog-control.json` source: `/search/label/TRTT%20News24BD` and `/search?q=travel`.
+
+The theme includes a keyboard-accessible Dark/Light switch with a saved browser preference, filters Diary / My dairy / THINKING ROOM posts from the homepage only, suppresses the legacy TRTT News24BD label chip without changing stored labels, and hides PageList1/Profile1 without deleting their widgets. The footer links to the seven prepared Blogger pages and only verified public TRTT Voyage channels. Pinterest is omitted because no verified public brand URL was supplied.
+
+Theme page paths: /p/amazon-picks.html, /p/travel-booking.html, /p/about-us.html, /p/privacy-policy.html, /p/disclaimer.html, /p/affiliate-disclosure.html and /p/contact-us.html. Create the Blogger static pages with matching slugs, then confirm final URLs in Blogger before installing the theme. The menu does not create pages automatically.
 
 ## Affiliate catalogs
 
@@ -89,7 +86,7 @@ Each article must include exactly one H1, at least six H2 sections (five main se
 - Do not claim Blogger API access or secret availability until a real workflow run verifies it.
 - GitHub Pages/Vercel deployment is not configured by this repository.
 
-See docs/RELEASE-CHECKLIST.md, docs/INTEGRATION-BOUNDARIES.md and docs/BUILD-LOG.md.
+See docs/RELEASE-CHECKLIST.md, docs/INTEGRATION-BOUNDARIES.md, docs/BUILD-LOG.md and docs/TRTT-DIAMOND-HORIZON-COMMAND-CENTER-THEME-2026-11-28.md.
 
 **TRTT Voyage — ONE TEAM. ONE VISION. ONE JOURNEY.**
 
