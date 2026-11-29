@@ -179,3 +179,41 @@
 - GitLab pipeline `3126712201` / job `18452146403` failed before runner start with `ci_quota_exceeded`; GitLab CI is NOT PASS due to quota, not a reported test assertion failure.
 - No GitLab main merge, Blogger theme import, live post/page mutation, Blogger DRAFT creation, live publication or Telegram delivery.
 - Marker: trtt-blogger-frontend-architecture-plan-ci-mirror-20261128
+
+
+## Stage 5 — Blogger draft-first distribution package — 2026-11-29
+
+- **Project:** DR-TRTT-OPS-001.
+- **Trigger:** Owner approved continuation with “Ok করো” after the Stage 5 partner-offer verification intake.
+- **GitHub-first inspection:** Re-read `AGENTS.md`, the existing Blogger DRAFT-only workflow, Blogger HTML draft creator/validator, package CI, current draft, affiliate disclosure, Travelpayout register and Amazon Picks catalogue. No open PRs existed at branch creation.
+- **Source verification:** Rechecked the Barumini Foundation official tickets/opening-hours page and official Su Nuraxi visitor page on 29 November 2026. The operator currently states guided tours are required, depart every 30 minutes and last approximately one hour; bad weather may restrict access; it recommends comfortable clothing and non-slip shoes; it lists a combined ticket for Su Nuraxi, Casa Zapata and Giovanni Lilliu Centre. No price or availability claim is included.
+- **Image:** Reused the existing Su Nuraxi Wikimedia Commons image already present in the repository’s earlier article, preserving the existing attribution and CC BY-SA 3.0 licence statement. No new image rights were assumed.
+- **Files added:** `blog/drafts/2026-11-29-sunuraxi-booking-planning-guide.html`; `docs/STAGE-5-BLOGGER-DRAFT-FIRST-DISTRIBUTION.md`.
+- **Validation changes:** `.github/workflows/validate.yml` now runs the existing offline Blogger HTML validator against every draft HTML file on PRs. `tests/test_blog_package.py` adds a test executing the validator for each draft.
+- **PR:** #9 — https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG/pull/9. Feature branch `feature/stage5-blogger-draft-distribution-20261129`. Initial head at PR creation `3afae95123ef84d80870282f4b3149146ef85732`; PR remains open and unmerged.
+- **Blogger workflow behavior:** Existing workflow triggers after merge to main for changed `blog/drafts/*.html`; it checks the four exact Blogger secret names without printing values, skips if missing, and if configured uses `isDraft=True` followed by ID/title/content/DRAFT-status read-back. No Blogger API call was made in this task.
+- **Safety:** Article contains no affiliate links, no prices, no commissions, no transport fares and no live availability claims. Existing affiliate source files were not changed. No live Blogger publish, theme import, payment, analytics collection, Telegram send, GitLab write, secret access or production deployment.
+- **Verification at log entry:** Official source pages fetched and read. PR diff reviewed. CI result, post-merge Blogger DRAFT ID and live Blogger behavior pending. Owner review/merge required; agent did not merge.
+- **Next:** Verify PR CI and read back all changed files. Owner merges PR #9; then inspect the Blogger draft workflow result and require a verified Post ID plus DRAFT status before reporting draft creation.
+- **Marker:** `trtt-stage5-blogger-draft-first-distribution-20261129`
+
+
+### Verification addendum — Stage 5 Blogger draft package — 2026-11-29
+
+- **GitHub Actions:** PR validation run `46229887426`, job `141243118778`, completed SUCCESS on head `b0504706432cb2caeed9a875235ac9da676b4c98`.
+- **Steps:** source package validator PASS; every Blogger HTML draft offline validator PASS; full unit test suite PASS.
+- **Read-back:** All five changed files fetched from the feature branch. Blob SHAs: workflow `e3bfe6d7ba7ce29fe71ad01ef44352d7f8d55cf2`; new article `35a1bae144e98c2494daf92e54d51e9eeee465d5`; BUILD-LOG `c56af2418ea7a046f89f7b04740b0ca5a7c937ec`; runbook `254eae3f1726f07b34f88c4e561ad4b6240cc61a`; tests `accb245ce4cb1acf5bf1344030fe88feb96e3606`.
+- **PR #9:** Open, unmerged; mergeable true at last fetch. Owner review/merge remains required.
+- **Blogger:** No workflow run on main and no Blogger API action occurred; no Post ID exists from this change. Draft status in Blogger is NOT TESTED until Owner merges and workflow completes with verified API read-back.
+- **Marker:** `trtt-stage5-blogger-draft-ci-pass-20261129`
+
+
+### GitLab mirror verification — Stage 5 Blogger draft package — 2026-11-29
+
+- **GitLab project:** Private `trttnews24bd-group/Cocvghuj-trtt-news-bot`, project ID `88270725`.
+- **GitLab MR !34:** https://gitlab.com/trttnews24bd-group/Cocvghuj-trtt-news-bot/-/merge_requests/34 remains OPEN/unmerged. Source branch `feature/stage5-blogger-draft-distribution-20261129`; target branch `feature/trtt-blog-github-gitlab-bridge-20261128`.
+- **Mirror commit:** `1f9c2b4e8202dbce4a257709f5ce13a5f0a112a8`.
+- **Exact file parity:** GitLab repository tree blob IDs exactly match the GitHub source blobs for all five files: validation workflow `e3bfe6d7ba7ce29fe71ad01ef44352d7f8d55cf2`; article `35a1bae144e98c2494daf92e54d51e9eeee465d5`; BUILD-LOG `598df000578bf6726a1d952096e35f55c33ca535`; runbook `254eae3f1726f07b34f88c4e561ad4b6240cc61a`; tests `accb245ce4cb1acf5bf1344030fe88feb96e3606`.
+- **GitLab CI:** Pipeline `3128158657`, job `18460635455`, failed before runner start with `ci_quota_exceeded`; no test job actually ran. GitLab CI status is NOT PASS.
+- **Branch safety:** GitLab `main` was not modified. Existing Stage 3 MR !33 was not changed. Stage 5 mirror is isolated on a new feature branch and MR.
+- **Marker:** `trtt-stage5-blogger-gitlab-mirror-20261129`
