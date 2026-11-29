@@ -1,4 +1,4 @@
-import json,unittest,xml.etree.ElementTree as ET
+import json,subprocess,sys,unittest,xml.etree.ElementTree as ET
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];B="{http://www.google.com/2005/gml/b}"
 class BlogPackageTests(unittest.TestCase):
@@ -31,6 +31,13 @@ class BlogPackageTests(unittest.TestCase):
   for bad in ("facebook.com","linkedin.com/in/","+39","engrtaher2017@gmail.com"):self.assertNotIn(bad,raw)
  def test_draft_script_is_draft_only(self):
   raw=(ROOT/"scripts/create_blogger_html_draft.py").read_text();self.assertIn("isDraft=True",raw);self.assertNotIn("posts().publish",raw)
+ def test_all_blogger_html_drafts_pass_offline_validation(self):
+  script=ROOT/"scripts/create_blogger_html_draft.py"
+  drafts=sorted((ROOT/"blog/drafts").glob("*.html"))
+  self.assertTrue(drafts)
+  for draft in drafts:
+   result=subprocess.run([sys.executable,str(script),"--validate-only",str(draft.relative_to(ROOT))],cwd=ROOT,text=True,capture_output=True)
+   self.assertEqual(result.returncode,0,msg=f"{draft.name}: {result.stdout} {result.stderr}")
 
  def test_command_center_six_item_menu_and_routes(self):
   root=ET.fromstring((ROOT/"blogger/theme/TRTT-Voyage-Diamond-Horizon.xml").read_text())
