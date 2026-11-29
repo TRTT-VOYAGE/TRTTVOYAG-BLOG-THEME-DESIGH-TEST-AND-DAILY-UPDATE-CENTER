@@ -239,3 +239,15 @@
 - The panel label was clarified from “factory workflow” to “public workflow” because the endpoint reports the repository's latest public Actions run, not necessarily a factory-only workflow.
 - No production/blog mutation. Re-run the complete existing CI suite before any merge.
 - Marker: trtt-diamond-horizon-sovereign-os-ci-repair-20261129
+
+
+### Sovereign OS theme merge and GitHub-first backup policy — 2026-11-29
+
+- **PR #10:** https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG/pull/10 merged into main at 2026-11-29 09:09:05 UTC. Merge commit: dc27b512247d69da5d5ac927f9024e498fd4dfb5.
+- **PR CI:** run 46245863630, job 141292741957, completed SUCCESS on exact head e3a1a28561b75d43bb01c4b5a46045d941b2fdff. Existing package validation, Blogger draft offline validation and full unit test suite all passed after the validator correction.
+- **Main push CI:** validation run 46245966161 completed SUCCESS on merge commit dc27b512247d69da5d5ac927f9024e498fd4dfb5.
+- **GitLab workflow observation:** main push also invoked mirror workflow run 46245966208. The credential-check step completed but the isolated GitLab mirror preparation step was SKIPPED. No GitLab branch write or backup was performed; workflow success only means the job completed with the mirror skipped.
+- **Policy correction:** the Owner wants GitHub-only work and optional GitLab backup after 3–7 days, only when explicitly triggered. Update the mirror workflow to `workflow_dispatch` only, add a regression test preventing push/schedule triggers, and update README/AGENTS instructions. No GitLab operation is performed.
+- **Post-merge source read-back:** theme candidate, validator, regression test, theme specification and build log were fetched from main. Theme blob dc1ce46bdbcf3e188480791431ab53c73f87adb4; validator blob 8f62bfd5ce9e7293f61ae4baa786002d233e9f5f; test blob c42e553ce755cbc58d5843eabf60df8f7d47dd2b; spec blob 47c721f70ec647fec2ad660ecb542cbfa1d78f33.
+- **Runtime boundary:** candidate remains source-only. Blogger import and real Android Chrome visual check remain NOT TESTED.
+- **Marker:** trtt-sovereign-theme-merged-github-first-policy-20261129
