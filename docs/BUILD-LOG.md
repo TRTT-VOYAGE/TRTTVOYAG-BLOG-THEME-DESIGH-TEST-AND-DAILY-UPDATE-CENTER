@@ -217,3 +217,16 @@
 - **GitLab CI:** Pipeline `3128158657`, job `18460635455`, failed before runner start with `ci_quota_exceeded`; no test job actually ran. GitLab CI status is NOT PASS.
 - **Branch safety:** GitLab `main` was not modified. Existing Stage 3 MR !33 was not changed. Stage 5 mirror is isolated on a new feature branch and MR.
 - **Marker:** `trtt-stage5-blogger-gitlab-mirror-20261129`
+
+
+### Diamond Horizon Sovereign OS public-window candidate — 2026-11-29
+
+- Owner direction: build a customer-first, phone-first TRTT Voyage public window for DR-DK SOVEREIGN AI OS. GitHub remains the only engineering workspace/source of truth for this stage.
+- Repository baseline: TRTT-VOYAGE/TRTTVOYAG-BLOG, main commit 92e416fc14781aa26f7c7e91d3b613dbefbff688. Existing Gen2 Mobile Search theme, original Diamond Horizon theme, archive/reference themes, static pages and 20 observed Blogger widget IDs were inspected.
+- Architecture decision: add a separate Sovereign OS theme candidate derived from the existing Gen2 mobile/search theme. Do not overwrite or delete prior themes. Keep the existing six-item navigation, discovery categories, static page routes and content sources.
+- Customer-facing change: reframe the homepage hero around TRTT Voyage / DR-DK SOVEREIGN AI OS and add a compact public GitHub activity window for latest OS commit, latest public workflow run and Command Center open PR count. It uses unauthenticated public GitHub REST requests, ten-minute browser caching, safe text insertion and direct fallback links.
+- Files added: blogger/theme/TRTT-Voyage-Diamond-Horizon-Sovereign-OS.xml, scripts/validate_sovereign_theme.py, tests/test_sovereign_theme.py, docs/TRTT-DIAMOND-HORIZON-SOVEREIGN-OS-THEME-2026-11-29.md. This entry is append-only.
+- Files appended: docs/BUILD-LOG.md.
+- Not performed: no Blogger import/layout mutation, post/page rewrite, live publication, DNS change, GitLab sync, Telegram send, secret access or production deployment.
+- Verification boundary: GitHub Actions CI will validate XML and static contracts. Real Blogger import and Android/mobile visual testing remain NOT TESTED until a preview/device check.
+- Marker: trtt-diamond-horizon-sovereign-os-public-window-20261129
