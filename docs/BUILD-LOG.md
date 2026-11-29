@@ -230,3 +230,12 @@
 - Not performed: no Blogger import/layout mutation, post/page rewrite, live publication, DNS change, GitLab sync, Telegram send, secret access or production deployment.
 - Verification boundary: GitHub Actions CI will validate XML and static contracts. Real Blogger import and Android/mobile visual testing remain NOT TESTED until a preview/device check.
 - Marker: trtt-diamond-horizon-sovereign-os-public-window-20261129
+
+
+### Sovereign OS theme CI repair — 2026-11-29
+
+- First PR validation run 46245737138 passed the existing package validator and Blogger draft validation, then failed one new regression test because the validator expected a fully concatenated API URL while the browser script intentionally composes the GitHub API base and endpoint path separately.
+- Corrective change: assert the exact endpoint paths; improve live-feed cache states so fresh cache avoids redundant calls, partial API success is labeled partial, and total API failure retains the last saved snapshot without falsely claiming a live refresh.
+- The panel label was clarified from “factory workflow” to “public workflow” because the endpoint reports the repository's latest public Actions run, not necessarily a factory-only workflow.
+- No production/blog mutation. Re-run the complete existing CI suite before any merge.
+- Marker: trtt-diamond-horizon-sovereign-os-ci-repair-20261129

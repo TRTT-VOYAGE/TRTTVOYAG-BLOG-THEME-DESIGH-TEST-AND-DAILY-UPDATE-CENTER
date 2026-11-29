@@ -22,7 +22,7 @@ def validate():
         check(token in raw,"Sovereign OS identity missing: "+token)
     for token in ("id='trtt-live-command'","id='trtt-live-commit'","id='trtt-live-ci'","id='trtt-live-prs'","Promise.allSettled","credentials:'omit'","maxAge = 10 * 60 * 1000"):
         check(token in raw,"Public GitHub showcase contract missing: "+token)
-    for token in ("https://api.github.com/repos/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/commits","https://api.github.com/repos/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs","https://api.github.com/repos/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pulls"):
+    for token in ("/repos/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/commits?per_page=1","/repos/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs?per_page=1","/repos/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pulls?state=open&per_page=100"):
         check(token in raw,"Public GitHub metadata endpoint missing: "+token)
     for token in ("#E98BAF","#B77991","#D6A542","#11152D","#FFFFFF"):
         check(token.lower() in raw.lower(),"Approved palette missing: "+token)

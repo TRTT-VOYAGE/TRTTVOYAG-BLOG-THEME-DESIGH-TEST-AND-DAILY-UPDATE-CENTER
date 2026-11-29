@@ -219,7 +219,7 @@ html[data-trtt-theme='dark'] .trtt-disclosure{background:#242B4A;color:#FFFFFF;b
         </div><a class='trtt-live-repo-link' href='https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS' target='_blank' rel='noopener noreferrer'>View Sovereign OS on GitHub</a></div>
         <div class='trtt-live-grid'>
           <article class='trtt-live-card'><span class='trtt-live-label'>Latest OS commit</span><strong id='trtt-live-commit' aria-live='polite'>Loading public GitHub data…</strong><a id='trtt-live-commit-link' href='https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/commits/main' target='_blank' rel='noopener noreferrer'>Browse verified commits</a></article>
-          <article class='trtt-live-card'><span class='trtt-live-label'>Latest factory workflow</span><strong id='trtt-live-ci' aria-live='polite'>Checking latest workflow…</strong><a id='trtt-live-ci-link' href='https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions' target='_blank' rel='noopener noreferrer'>Inspect workflow runs</a></article>
+          <article class='trtt-live-card'><span class='trtt-live-label'>Latest public workflow</span><strong id='trtt-live-ci' aria-live='polite'>Checking latest workflow…</strong><a id='trtt-live-ci-link' href='https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions' target='_blank' rel='noopener noreferrer'>Inspect workflow runs</a></article>
           <article class='trtt-live-card'><span class='trtt-live-label'>Command Center open PRs</span><strong id='trtt-live-prs' aria-live='polite'>Checking open work…</strong><a id='trtt-live-prs-link' href='https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pulls' target='_blank' rel='noopener noreferrer'>Review the work queue</a></article>
         </div>
         <p class='trtt-live-updated' id='trtt-live-updated' aria-live='polite'>Public GitHub activity loads when available. No private data or credentials are requested.</p>
@@ -1043,14 +1043,15 @@ html[data-trtt-theme='dark'] .trtt-disclosure{background:#242B4A;color:#FFFFFF;b
     function safeGitHubUrl(url, fallbackUrl) {
       return typeof url === 'string' && url.indexOf('https://github.com/TRTT-VOYAGE/') === 0 ? url : fallbackUrl;
     }
-    function render(data, cached) {
+    function render(data, mode) {
       ids.commit.textContent = data.commit || fallback.commit;
       ids.ci.textContent = data.ci || fallback.ci;
       ids.prs.textContent = data.prs || fallback.prs;
       ids.commitLink.href = safeGitHubUrl(data.commitUrl,'https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/commits/main');
       ids.ciLink.href = safeGitHubUrl(data.ciUrl,'https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions');
       ids.prsLink.href = safeGitHubUrl(data.prsUrl,'https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pulls');
-      ids.updated.textContent = (cached ? 'Cached public GitHub snapshot · ' : 'Live public GitHub check · ') + new Date(data.checkedAt || Date.now()).toLocaleString() + '. If a signal is unavailable, use the direct GitHub links.';
+      var label = mode === 'cached' ? 'Cached public GitHub snapshot' : mode === 'partial' ? 'Partial public GitHub refresh' : mode === 'stale' ? 'Last saved GitHub snapshot — refresh unavailable' : mode === 'live' ? 'Live public GitHub check' : 'GitHub signals unavailable';
+      ids.updated.textContent = label + ' · ' + new Date(data.checkedAt || Date.now()).toLocaleString() + '. Direct GitHub links remain available.';
     }
     function request(path) {
       return fetch('https://api.github.com' + path,{method:'GET',headers:{'Accept':'application/vnd.github+json'},credentials:'omit'}).then(function(response){
@@ -1061,34 +1062,44 @@ html[data-trtt-theme='dark'] .trtt-disclosure{background:#242B4A;color:#FFFFFF;b
     var cached = null;
     try {
       cached = JSON.parse(window.localStorage.getItem(cacheKey) || 'null');
-      if(cached && Date.now()-cached.checkedAt<maxAge) render(cached,true);
+      if(cached && cached.checkedAt && Date.now()-cached.checkedAt<maxAge) {
+        render(cached,'cached');
+        return;
+      }
     } catch(error) { cached=null; }
     Promise.allSettled([
       request('/repos/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/commits?per_page=1'),
       request('/repos/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs?per_page=1'),
       request('/repos/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pulls?state=open&per_page=100')
     ]).then(function(results){
-      var data=cached && cached.checkedAt ? cached : {};
+      var data=cached && cached.checkedAt ? Object.assign({},cached) : {};
+      var successes=0;
       if(results[0].status==='fulfilled' && results[0].value[0]){
         var item=results[0].value[0];
         var message=item.commit && item.commit.message ? item.commit.message.split('\n')[0] : 'Latest commit';
         data.commit=(message.length>78 ? message.slice(0,75)+'…' : message)+' · '+String(item.sha||'').slice(0,7);
         data.commitUrl=item.html_url;
+        successes++;
       } else if(!data.commit) data.commit=fallback.commit;
       if(results[1].status==='fulfilled' && results[1].value.workflow_runs){
         var run=results[1].value.workflow_runs[0];
         data.ci=run ? ((run.name||'Workflow')+' · '+(run.conclusion||run.status||'Status unknown')) : 'No public workflow run found yet';
         data.ciUrl=run && run.html_url;
+        successes++;
       } else if(!data.ci) data.ci=fallback.ci;
       if(results[2].status==='fulfilled' && Array.isArray(results[2].value)){
         data.prs=results[2].value.length===100 ? '100+ open pull requests' : results[2].value.length+' open pull requests';
         data.prsUrl='https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pulls';
+        successes++;
       } else if(!data.prs) data.prs=fallback.prs;
+      if(successes===0) {
+        if(cached && cached.checkedAt) render(cached,'stale');
+        else render({checkedAt:Date.now()},'unavailable');
+        return;
+      }
       data.checkedAt=Date.now();
-      render(data,false);
+      render(data,successes===3?'live':'partial');
       try { window.localStorage.setItem(cacheKey,JSON.stringify(data)); } catch(error) {}
-    }).catch(function(){
-      if(!cached) render({checkedAt:Date.now()},false);
     });
   })();
   ]]></script>
