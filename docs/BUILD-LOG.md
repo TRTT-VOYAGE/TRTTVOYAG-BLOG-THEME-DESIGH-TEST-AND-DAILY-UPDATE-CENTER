@@ -206,3 +206,14 @@
 - **PR #9:** Open, unmerged; mergeable true at last fetch. Owner review/merge remains required.
 - **Blogger:** No workflow run on main and no Blogger API action occurred; no Post ID exists from this change. Draft status in Blogger is NOT TESTED until Owner merges and workflow completes with verified API read-back.
 - **Marker:** `trtt-stage5-blogger-draft-ci-pass-20261129`
+
+
+### GitLab mirror verification — Stage 5 Blogger draft package — 2026-11-29
+
+- **GitLab project:** Private `trttnews24bd-group/Cocvghuj-trtt-news-bot`, project ID `88270725`.
+- **GitLab MR !34:** https://gitlab.com/trttnews24bd-group/Cocvghuj-trtt-news-bot/-/merge_requests/34 remains OPEN/unmerged. Source branch `feature/stage5-blogger-draft-distribution-20261129`; target branch `feature/trtt-blog-github-gitlab-bridge-20261128`.
+- **Mirror commit:** `1f9c2b4e8202dbce4a257709f5ce13a5f0a112a8`.
+- **Exact file parity:** GitLab repository tree blob IDs exactly match the GitHub source blobs for all five files: validation workflow `e3bfe6d7ba7ce29fe71ad01ef44352d7f8d55cf2`; article `35a1bae144e98c2494daf92e54d51e9eeee465d5`; BUILD-LOG `598df000578bf6726a1d952096e35f55c33ca535`; runbook `254eae3f1726f07b34f88c4e561ad4b6240cc61a`; tests `accb245ce4cb1acf5bf1344030fe88feb96e3606`.
+- **GitLab CI:** Pipeline `3128158657`, job `18460635455`, failed before runner start with `ci_quota_exceeded`; no test job actually ran. GitLab CI status is NOT PASS.
+- **Branch safety:** GitLab `main` was not modified. Existing Stage 3 MR !33 was not changed. Stage 5 mirror is isolated on a new feature branch and MR.
+- **Marker:** `trtt-stage5-blogger-gitlab-mirror-20261129`
