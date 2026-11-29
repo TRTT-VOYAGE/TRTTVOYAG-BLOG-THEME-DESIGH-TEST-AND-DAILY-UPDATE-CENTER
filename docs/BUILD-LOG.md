@@ -196,3 +196,13 @@
 - **Verification at log entry:** Official source pages fetched and read. PR diff reviewed. CI result, post-merge Blogger DRAFT ID and live Blogger behavior pending. Owner review/merge required; agent did not merge.
 - **Next:** Verify PR CI and read back all changed files. Owner merges PR #9; then inspect the Blogger draft workflow result and require a verified Post ID plus DRAFT status before reporting draft creation.
 - **Marker:** `trtt-stage5-blogger-draft-first-distribution-20261129`
+
+
+### Verification addendum — Stage 5 Blogger draft package — 2026-11-29
+
+- **GitHub Actions:** PR validation run `46229887426`, job `141243118778`, completed SUCCESS on head `b0504706432cb2caeed9a875235ac9da676b4c98`.
+- **Steps:** source package validator PASS; every Blogger HTML draft offline validator PASS; full unit test suite PASS.
+- **Read-back:** All five changed files fetched from the feature branch. Blob SHAs: workflow `e3bfe6d7ba7ce29fe71ad01ef44352d7f8d55cf2`; new article `35a1bae144e98c2494daf92e54d51e9eeee465d5`; BUILD-LOG `c56af2418ea7a046f89f7b04740b0ca5a7c937ec`; runbook `254eae3f1726f07b34f88c4e561ad4b6240cc61a`; tests `accb245ce4cb1acf5bf1344030fe88feb96e3606`.
+- **PR #9:** Open, unmerged; mergeable true at last fetch. Owner review/merge remains required.
+- **Blogger:** No workflow run on main and no Blogger API action occurred; no Post ID exists from this change. Draft status in Blogger is NOT TESTED until Owner merges and workflow completes with verified API read-back.
+- **Marker:** `trtt-stage5-blogger-draft-ci-pass-20261129`
