@@ -73,3 +73,11 @@ For every substantive project change, append a dated record to docs/BUILD-LOG.md
 - Use only a free, authorized access path and public, non-sensitive artifacts.
 - No Gemini connector/API key is assumed or verified. Never send secrets, credentials, private Blogger data or personal drafts to a second model.
 - Diamond King remains responsible for implementation, validation and evidence; the Owner remains final decision-maker.
+
+
+## Owner-approved operating policy override — 2026-11-29
+- GitHub is the sole active engineering workspace and source of truth for current work.
+- GitLab is an optional backup destination after a 3–7 day interval, only when the Owner explicitly triggers a backup. Never sync automatically on push or on a schedule.
+- The GitHub Actions GitLab mirror workflow must remain `workflow_dispatch` only. A successful workflow with a skipped mirror step is not evidence of a GitLab backup.
+- The Owner authorizes Diamond King to merge GitHub PRs only after checking the exact current head SHA, complete diff, review state, mergeability, required checks and security implications. Never bypass branch protection or failing/pending required checks. This later authorization supersedes the older instruction requiring Owner-only PR merge.
+- Keep Blogger theme work as version-controlled GitHub source until a separate live-install trigger; no live Blogger import/publication, Telegram delivery, DNS/security/account changes or production deployment without the applicable approval.

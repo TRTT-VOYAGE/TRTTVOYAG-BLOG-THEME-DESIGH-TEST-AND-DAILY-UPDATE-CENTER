@@ -1,8 +1,7 @@
 name: Mirror TRTT Blogger source to GitLab
 
 on:
-  push:
-    branches: [main, feature/trtt-blog-command-center-theme-20261128]
+  workflow_dispatch:
 
 permissions:
   contents: read
