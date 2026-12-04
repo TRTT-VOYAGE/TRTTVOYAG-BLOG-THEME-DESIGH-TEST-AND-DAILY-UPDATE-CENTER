@@ -251,3 +251,15 @@
 - **Post-merge source read-back:** theme candidate, validator, regression test, theme specification and build log were fetched from main. Theme blob dc1ce46bdbcf3e188480791431ab53c73f87adb4; validator blob 8f62bfd5ce9e7293f61ae4baa786002d233e9f5f; test blob c42e553ce755cbc58d5843eabf60df8f7d47dd2b; spec blob 47c721f70ec647fec2ad660ecb542cbfa1d78f33.
 - **Runtime boundary:** candidate remains source-only. Blogger import and real Android Chrome visual check remain NOT TESTED.
 - **Marker:** trtt-sovereign-theme-merged-github-first-policy-20261129
+
+
+## 2026-12-04 — Blogger theme source backup snapshot
+- Owner trigger: requested a Blogger theme backup in the GitHub Blog Live Test repository.
+- Repository baseline: `TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER`; source branch `main`.
+- Backup branch: `backup/blogger-theme-source-snapshot-20261204`.
+- Added byte-for-byte source copies of the three Diamond Horizon XML candidates from main under `backups/blogger-theme-source-snapshot-2026-12-04/`, plus a manifest recording source blob SHAs and explicitly distinguishing this snapshot from a live Blogger export.
+- Source blob SHAs: Diamond Horizon `943c55e5dd7c8555dc8d55f141370f818b5bb472`; Gen2 Mobile Search `55cbba0b33136bf5bb3aa9ba98e4e3de3d3a12b7`; Sovereign OS `dc1ce46bdbcf3e188480791431ab53c73f87adb4`.
+- Live-site boundary: the actual installed Blogger theme has not been exported or verified. The Owner must download the current theme from Blogger Theme → (⋮) → Backup → Download before it can be committed as the authoritative live rollback copy.
+- No live Blogger import, layout/page mutation, post edit/publication, DNS change, deployment or GitLab sync was performed.
+- GitHub Actions validation and full remote read-back are pending PR creation.
+- Marker: `trtt-blogger-theme-source-backup-20261204`
