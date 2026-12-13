@@ -251,3 +251,12 @@
 - **Post-merge source read-back:** theme candidate, validator, regression test, theme specification and build log were fetched from main. Theme blob dc1ce46bdbcf3e188480791431ab53c73f87adb4; validator blob 8f62bfd5ce9e7293f61ae4baa786002d233e9f5f; test blob c42e553ce755cbc58d5843eabf60df8f7d47dd2b; spec blob 47c721f70ec647fec2ad660ecb542cbfa1d78f33.
 - **Runtime boundary:** candidate remains source-only. Blogger import and real Android Chrome visual check remain NOT TESTED.
 - **Marker:** trtt-sovereign-theme-merged-github-first-policy-20261129
+
+
+## 2026-12-04 — Second Blogger theme backup (full archive)
+- Created a second, separate backup branch: `backup/blogger-theme-full-archive-20261204`.
+- Archived all five XML files present under `blogger/theme/` on `main`: three Diamond Horizon candidates, the dated pre-command-center archive, and the Generation 2 ULTIMATE reference source.
+- Added a manifest with original Git blob SHAs and sizes.
+- This is a repository-source backup, not the live Blogger export. The live installed theme still needs a fresh Blogger Theme → Backup → Download export.
+- No live theme import, page/layout changes, post edits/publication, DNS, deployment, or GitLab sync.
+- Marker: `trtt-blogger-theme-full-archive-backup-20261204`
