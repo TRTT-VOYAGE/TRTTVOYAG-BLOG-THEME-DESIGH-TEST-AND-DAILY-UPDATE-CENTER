@@ -263,3 +263,10 @@
 - No live Blogger import, layout/page mutation, post edit/publication, DNS change, deployment or GitLab sync was performed.
 - GitHub Actions validation and full remote read-back are pending PR creation.
 - Marker: `trtt-blogger-theme-source-backup-20261204`
+## 2026-12-04 — Second Blogger theme backup (full archive)
+- Created a second, separate backup branch: `backup/blogger-theme-full-archive-20261204`.
+- Archived all five XML files present under `blogger/theme/` on `main`: three Diamond Horizon candidates, the dated pre-command-center archive, and the Generation 2 ULTIMATE reference source.
+- Added a manifest with original Git blob SHAs and sizes.
+- This is a repository-source backup, not the live Blogger export. The live installed theme still needs a fresh Blogger Theme → Backup → Download export.
+- No live theme import, page/layout changes, post edits/publication, DNS, deployment, or GitLab sync.
+- Marker: `trtt-blogger-theme-full-archive-backup-20261204`

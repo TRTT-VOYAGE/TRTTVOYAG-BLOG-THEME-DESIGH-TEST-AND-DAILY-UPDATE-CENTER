@@ -1,3 +1,30 @@
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/TRTT%20Voyage_%20Cosmic%20GitOps%20Crown.png" alt="TRTT Voyage Cosmic GitOps Crown — shared brand identity and six-hub operating network" width="100%" />
+
+<h2>TRTT VOYAGE · COSMIC GITOPS CROWN</h2>
+<p><strong>ONE BRAND · SIX OPERATIONAL HUBS · TRUTH BEFORE HYPE</strong></p>
+
+</div>
+
+
+
+## Six Operational Hubs — TRTT Voyage Network
+
+This repository is part of the TRTT Voyage Cosmic GitOps Crown. The six hubs share one brand and governance system while keeping separate technical responsibilities.
+
+| Hub | Canonical repository | Responsibility |
+|---|---|---|
+| Factory | [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS) | Factory |
+| CRM Product | [TRTT CLIENTFLOW](https://github.com/TRTT-VOYAGE/TRTT-CLIENTFLOW) | CRM Product |
+| Publishing | [TRTT Voyage Publishing Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website) | Publishing |
+| Presentation | [TRTT Voyage Blogger Theme Design Center](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER) | Presentation |
+| Discovery | [GitHub SEO Spider Web](https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-) | Discovery |
+| Governance | [TheRules](https://github.com/TRTT-VOYAGE/TheRules) | Governance |
+
+**HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**  
+[Master Cosmic GitOps Crown artwork](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/TRTT%20Voyage_%20Cosmic%20GitOps%20Crown.png)
+
 # TRTT Voyage — Blogger Publishing Package
 
 > **Original Owner request (preserved):** "Make is ready for blog. Do all, follow the rules.no bug, use new teavelpayout and amazon link etc. Took your time, i need it hunders"
@@ -122,3 +149,84 @@ The mirror workflow does not run Blogger draft/publish scripts, does not update 
 ## 100-part improvement roadmap
 
 The current Diamond Horizon package is frozen for the Owner's first live installation. The 100-unit roadmap is planning only; no redesign, rewrite of the 2–3 new news articles, or Blogger live mutation is included. [Open the roadmap](docs/100-PART-TRTT-BLOG-QUALITY-ROADMAP-001.md).
+
+
+## Operational Contract — Blogger Theme & Presentation
+
+**System role:** presentation layer for the TRTT Voyage Blogger experience. This repository owns theme source, responsive layout, navigation, design tokens and theme-package validation; editorial content creation and publishing governance remain separate.
+
+### Theme change lifecycle
+1. Inspect the current XML theme, widget IDs, layout assumptions, assets and existing validation scripts.
+2. Define the visual or compatibility change and list affected templates/widgets.
+3. Work on a feature branch; preserve existing widgets, page routes and content unless the Owner explicitly authorizes a change.
+4. Implement the smallest scoped theme change.
+5. Run python scripts/validate_blog_package.py and python -m unittest discover -s tests -v when applicable.
+6. Review XML, links, responsive behavior, accessibility, script safety and the complete diff.
+7. Prepare a PR with screenshots or test evidence where available; wait for Owner review and merge.
+
+### Input / output contract
+- Inputs: approved design requirements, current theme XML, verified navigation map, design tokens and documented Blogger constraints.
+- Outputs: versioned theme source, validation results, change notes and a review-ready PR.
+- Not implied: live Blogger installation, page creation, Layout edits, theme publication, DNS changes or production deployment.
+
+### Quality and preservation gates
+Preserve existing post/page content and widget identities. Check mobile/desktop layout, keyboard access, color contrast, safe script behavior, links and XML validity. Mark visual checks NOT TESTED when no browser/device evidence exists. Use IMPLEMENTED, PARTIAL, PLANNED, NOT TESTED or BLOCKED for capability status.
+
+### Owner approval
+Export/backup the current live Blogger theme before any live replacement. Owner approval is required for Blogger API access, credentials, theme installation, layout/page mutation, publishing or production changes. A passing local validator does not prove the live blog changed.
+---
+
+## TRTT Voyage Cosmic GitOps Crown — Six-Hub README Gallery
+
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/TRTT%20Voyage_%20Cosmic%20GitOps%20Crown.png" alt="TRTT Voyage Cosmic GitOps Crown — six-hub portfolio identity" width="100%" />
+
+**ONE BRAND · SIX OPERATIONAL HUBS · TRUTH BEFORE HYPE**
+
+</div>
+
+The six images below are the official visual identity assets used by the six hub READMEs. Each image links to that hub's README. This is a brand and navigation gallery only; it does not imply runtime integration, shared deployment, data exchange, or production readiness.
+
+---
+
+## Six-Hub README Image Gallery
+
+These six official hub artwork previews link directly to the corresponding hub's own README. The images are visual identity assets used by the hubs, not full-page README screenshots and not proof of runtime integration.
+
+<div align="center">
+<table>
+<tr>
+<td align="center"><a href="https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/01-sovereign-ai-os.svg" alt="Factory — DR-DK SOVEREIGN AI OS README artwork" width="180"></a><br><sub>FACTORY · DR-DK SOVEREIGN AI OS</sub></td>
+<td align="center"><a href="https://github.com/TRTT-VOYAGE/TRTT-CLIENTFLOW/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/02-clientflow.svg" alt="CRM Product — TRTT CLIENTFLOW README artwork" width="180"></a><br><sub>CRM PRODUCT · TRTT-CLIENTFLOW</sub></td>
+<td align="center"><a href="https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/03-publishing.svg" alt="Publishing — TRTT Voyage Publishing README artwork" width="180"></a><br><sub>PUBLISHING · TRTT VOYAGE</sub></td>
+</tr>
+<tr>
+<td align="center"><a href="https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/04-blogger-theme.svg" alt="Presentation — Blogger Theme Design Center README artwork" width="180"></a><br><sub>PRESENTATION · BLOGGER THEME</sub></td>
+<td align="center"><a href="https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/05-github-seo-spider-web.svg" alt="Discovery — GitHub SEO Spider Web README artwork" width="180"></a><br><sub>DISCOVERY · SEO SPIDER WEB</sub></td>
+<td align="center"><a href="https://github.com/TRTT-VOYAGE/TheRules/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/TheRules/main/assets/brand/trtt-voyage-the-rules-banner.svg" alt="Governance — TheRules README artwork" width="180"></a><br><sub>GOVERNANCE · THERULES</sub></td>
+<td align="center"><a href="https://github.com/TRTT-VOYAGE/TheRules/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/TheRules/main/assets/brand/trtt-voyage-the-rules-banner.svg" alt="TheRules Governance README artwork" width="180"></a><br><sub>GOVERNANCE · TheRules</sub></td>
+<td align="center"><a href="https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/01-sovereign-ai-os.svg" alt="Sovereign AI OS README artwork" width="180"></a><br><sub>FACTORY · DR-DK SOVEREIGN AI OS</sub></td>
+<td align="center"><a href="https://github.com/TRTT-VOYAGE/TRTT-CLIENTFLOW/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/02-clientflow.svg" alt="ClientFlow README artwork" width="180"></a><br><sub>CRM PRODUCT · TRTT-CLIENTFLOW</sub></td>
+</tr>
+<tr>
+<td align="center"><a href="https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/03-publishing.svg" alt="Publishing Website README artwork" width="180"></a><br><sub>PUBLISHING · TRTT Voyage Publishing</sub></td>
+<td align="center"><a href="https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/04-blogger-theme.svg" alt="Blogger Theme Design README artwork" width="180"></a><br><sub>PRESENTATION · BLOG THEME DESIGN</sub></td>
+<td align="center"><a href="https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/05-github-seo-spider-web.svg" alt="GitHub SEO Spider Web README artwork" width="180"></a><br><sub>DISCOVERY · GITHUB SEO SPIDER WEB</sub></td>
+</tr>
+</table>
+</div>
+
+## Six Operational Hubs
+
+| Hub | Repository | Responsibility |
+|---|---|---|
+| Factory | [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS) | GitOps orchestration, quality gates and PR preparation |
+| CRM Product | [TRTT-CLIENTFLOW](https://github.com/TRTT-VOYAGE/TRTT-CLIENTFLOW) | Independent CRM product and customer workflows |
+| Publishing | [TRTT Voyage Publishing Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website) | Editorial, content quality and publishing handoff |
+| Presentation | [Blogger Theme Design Center](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER) | Blogger theme, design tokens and navigation |
+| Discovery | [GitHub SEO Spider Web](https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-) | Public repository discovery and SEO map |
+| Governance | [TheRules](https://github.com/TRTT-VOYAGE/TheRules) | Owner authority, security, licensing and change control |
+
+**HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
+> **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
