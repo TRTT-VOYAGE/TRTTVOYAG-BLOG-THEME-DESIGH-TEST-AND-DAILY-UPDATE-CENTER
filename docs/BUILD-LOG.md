@@ -253,6 +253,16 @@
 - **Marker:** trtt-sovereign-theme-merged-github-first-policy-20261129
 
 
+## 2026-12-04 — Blogger theme source backup snapshot
+- Owner trigger: requested a Blogger theme backup in the GitHub Blog Live Test repository.
+- Repository baseline: `TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER`; source branch `main`.
+- Backup branch: `backup/blogger-theme-source-snapshot-20261204`.
+- Added byte-for-byte source copies of the three Diamond Horizon XML candidates from main under `backups/blogger-theme-source-snapshot-2026-12-04/`, plus a manifest recording source blob SHAs and explicitly distinguishing this snapshot from a live Blogger export.
+- Source blob SHAs: Diamond Horizon `943c55e5dd7c8555dc8d55f141370f818b5bb472`; Gen2 Mobile Search `55cbba0b33136bf5bb3aa9ba98e4e3de3d3a12b7`; Sovereign OS `dc1ce46bdbcf3e188480791431ab53c73f87adb4`.
+- Live-site boundary: the actual installed Blogger theme has not been exported or verified. The Owner must download the current theme from Blogger Theme → (⋮) → Backup → Download before it can be committed as the authoritative live rollback copy.
+- No live Blogger import, layout/page mutation, post edit/publication, DNS change, deployment or GitLab sync was performed.
+- GitHub Actions validation and full remote read-back are pending PR creation.
+- Marker: `trtt-blogger-theme-source-backup-20261204`
 ## 2026-12-04 — Second Blogger theme backup (full archive)
 - Created a second, separate backup branch: `backup/blogger-theme-full-archive-20261204`.
 - Archived all five XML files present under `blogger/theme/` on `main`: three Diamond Horizon candidates, the dated pre-command-center archive, and the Generation 2 ULTIMATE reference source.
