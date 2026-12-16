@@ -244,3 +244,17 @@ These six official hub artwork previews link directly to the corresponding hub's
 
 **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
 > **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
+
+
+## System Map Reference — Presentation Hub Boundary
+
+The layered TRTT Voyage architecture is proposed in the [DR-DK SOVEREIGN AI OS System Map PR #596](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/596), pending Owner review and merge. This repository's Hub role is **Presentation**:
+
+- Own Blogger theme source, visual presentation, responsive layout, navigation, design tokens and theme-package validation.
+- Preserve existing theme widgets, page routes, content and compatibility assumptions during changes.
+- Keep theme design and package validation separate from editorial content ownership and publishing approval.
+- Require an inspected backup and explicit Owner approval before any live Blogger theme import, Layout mutation or production installation.
+- Do not infer a live theme change from a GitHub commit, README link, preview or passing local validator.
+- Keep credentials, private Blogger data and production settings outside public documentation.
+
+This is a repository responsibility reference only. It does not claim that a theme has been installed, a live Blogger page has changed, or a production integration is active.
