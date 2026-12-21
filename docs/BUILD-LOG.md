@@ -270,3 +270,19 @@
 - This is a repository-source backup, not the live Blogger export. The live installed theme still needs a fresh Blogger Theme → Backup → Download export.
 - No live theme import, page/layout changes, post edits/publication, DNS, deployment, or GitLab sync.
 - Marker: `trtt-blogger-theme-full-archive-backup-20261204`
+
+
+## 2026-12-21 — Presentation Hub six-field repository identity
+
+- **Owner direction:** `♾️🕸️👶x2` — continue the autonomous, evidence-led Spider Web Child-PR workflow within repository rules.
+- **Repository:** `TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER`; default branch `main`; public and not archived at inspection.
+- **Change:** add a role-specific six-field README identity caption (Repo Name, Job, Connects To, Input, Output, Rule). Clarify Presentation ownership, Publishing handoff, governance references, non-runtime link boundary, Blogger draft-only output and live-install approval gate.
+- **Files:** `README.md` and this append-only `docs/BUILD-LOG.md` entry.
+- **Branch:** `docs/presentation-six-field-identity-20261221`.
+- **Source verification:** README and AGENTS.md read before editing; the existing six-hub table and Presentation system-map boundary were preserved.
+- **PASS:** all six identity fields read back from the feature branch; exact repository slug and documented scope confirmed; existing README content preserved outside the insertion.
+- **NOT TESTED:** `python scripts/validate_blog_package.py` and `python -m unittest discover -s tests -v` locally; this runtime could not resolve github.com for a checkout. GitHub Actions PR validation remains pending.
+- **NOT TESTED:** Blogger import, live Layout behavior, mobile/browser rendering and live publication.
+- **Safety:** no Blogger API, secrets, live theme import, post/page mutation, Telegram delivery, GitLab sync, deployment, DNS change or default-branch write.
+- **Owner action:** review and merge the Child PR only after the required repository checks and policy gates are satisfied.
+- **Marker:** `presentation-six-field-identity-20261221`.
