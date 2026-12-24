@@ -36,7 +36,15 @@ This is a public navigation and portfolio-discovery connection only. It does not
 
 [Inspect the public Spider Web registry](https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json).
 
-**HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**  
+**HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
+
+> **Repo Name:** TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER  
+> **Job:** Own the TRTT Voyage Blogger theme candidate, visual presentation system, static-page source package, theme navigation and offline package validation. Editorial source ownership and live publishing remain separate.  
+> **Connects To:** TRTT Voyage Publishing Website for documented editorial handoff; DR-DK SOVEREIGN AI OS for governance coordination; TheRules for policy; public Spider Web for navigation only. No runtime, shared-data, API or deployment dependency is verified by these references.  
+> **Input:** Owner-approved design direction and TRTT brand tokens, versioned theme candidates, approved page/content source, and the Owner-supplied affiliate register.  
+> **Output:** Version-controlled Blogger XML theme candidates, static-page source, validation/test results, and draft-only publishing artifacts. Source files are not proof of a live Blogger installation or published content.  
+> **Rule:** Follow [AGENTS.md](AGENTS.md), preserve observed Blogger widget IDs and existing content, validate with the documented package validator and unit tests, keep Blogger writes DRAFT-only, and require separate Owner approval for live theme import, layout changes or publication.
+  
 [Master Cosmic GitOps Crown artwork](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/TRTT%20Voyage_%20Cosmic%20GitOps%20Crown.png)
 
 # TRTT Voyage — Blogger Publishing Package
