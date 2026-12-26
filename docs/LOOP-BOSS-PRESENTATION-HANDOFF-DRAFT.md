@@ -71,15 +71,19 @@ This GitHub Draft PR does not execute the Blogger API workflow or verify secret 
 
 ## 6. Safe validation
 
-The current package workflow:
-- runs on pull_request and push to main;
-- uses contents:read;
-- uses Python 3.12;
-- runs scripts/validate_blog_package.py;
-- validates any HTML articles under blog/drafts/ in validate-only mode;
-- runs python -m unittest discover -s tests -v.
+The source tree contains .github/workflows/validate.yml, whose contents specify:
+- pull_request and push to main triggers;
+- contents:read permission;
+- Python 3.12;
+- scripts/validate_blog_package.py;
+- validate-only checks for blog/drafts/*.html;
+- python -m unittest discover -s tests -v.
 
-A Draft PR may still trigger this read-only validation workflow. A successful package validator or unit suite does not prove Blogger's proprietary compiler, theme import, Layout editor, static-page installation, real comments/pagination, live routes, browser/device rendering, affiliate redirects or production deployment.
+**Current GitHub Actions state overrides file-presence assumptions:** the Actions workflow API reports the Validate TRTT Voyage Blogger Package workflow as state DELETED. No pull_request run was returned for this Draft PR. Therefore the package validator and unit tests are **NOT TESTED on this exact PR head**. Do not treat the workflow file's presence as an active workflow, and do not manually dispatch or re-enable it under this PR.
+
+A Draft PR may run workflows only when GitHub reports the workflow as active and the event is accepted. If the Owner later authorizes workflow restoration, the safe expected validation remains the offline package validator, draft HTML validate-only checks and unit suite.
+
+A successful package validator or unit suite would not prove Blogger's proprietary compiler, theme import, Layout editor, static-page installation, real comments/pagination, live routes, browser/device rendering, affiliate redirects or production deployment.
 
 Required status vocabulary: PASS, FAIL, NOT TESTED, NOT VERIFIED, BLOCKED, WAITING FOR OWNER.
 
