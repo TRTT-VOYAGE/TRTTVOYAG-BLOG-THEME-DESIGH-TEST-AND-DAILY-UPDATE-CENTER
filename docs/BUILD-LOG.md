@@ -296,3 +296,11 @@
 - GitHub PR and exact-head validation results will be recorded after the Draft PR runs.
 - Command Center memory log / HTML trace: WAITING FOR OWNER because that repository has its own trigger/approval gate; no external memory write is claimed.
 - PR lifecycle: Draft / Open / Unmerged; Owner decides merge order.
+
+
+## 2026-12-26 — Draft PR validation state correction
+- Exact PR head was read back after creating the Presentation handoff Draft.
+- GitHub Actions API reports workflow "Validate TRTT Voyage Blogger Package" as state DELETED, although .github/workflows/validate.yml remains visible in source.
+- No pull_request workflow run was returned for the Draft PR.
+- Package validator and unit tests are NOT TESTED on this PR head. No manual dispatch or workflow re-enable was attempted.
+- Workflow restoration is WAITING FOR OWNER; no live Blogger actions were performed.
