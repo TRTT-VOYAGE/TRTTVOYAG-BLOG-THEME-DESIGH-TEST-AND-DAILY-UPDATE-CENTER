@@ -18,7 +18,7 @@
 2. Mother #682 and direct Parent #761 are linked explicitly.
 3. Private data, credentials, and unverified operational claims are excluded.
 4. Existing Blogger draft-only, affiliate, theme-preservation and publication safety rules remain in force.
-5. The PR remains Draft until an authorized human review and the required checks are complete.
+5. The PR remains OPEN / READY FOR REVIEW (not Draft) for authorized human review; merge remains exclusively Owner-controlled.
 
 ## Verification
 
